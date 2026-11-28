@@ -1,92 +1,134 @@
-/* features/map.css — SismoListo, estilos por responsabilidad. */
-
+/* features/map.css — Plano esquemático de 5 recintos fiel a HU-033, HU-034 y HU-045. */
 .map-shell {
   position: relative;
-  margin: 12px auto 22px;
-  width: min(100%,480px);
-  height: 266px;
-  background: repeating-linear-gradient(90deg,#f0f4f8 0px,#f0f4f8 46px,#e0e8f1 47px),repeating-linear-gradient(0deg,transparent 0px,transparent 49px,#dce5ef 50px);
-  border: 2px solid #9eb9d0;
-  border-radius: 12px;
+  margin: 10px 0 14px;
+  width: 100%;
+  background: #f4f7fa;
+  border: 1px solid #d5e0ec;
+  border-radius: 14px;
+  padding: 8px;
   overflow: hidden;
 }
 
-.map-layout {
-  position: absolute;
-  inset: 25px;
-  border: 12px solid #d8e4ec;
-  border-radius: 8px;
-  transform: scale(var(--zoom,1));
-  transition: transform .15s;
+.map-canvas {
+  width: 100%;
+  transform: translate(var(--pan-x, 0px), var(--pan-y, 0px)) scale(var(--zoom, 1));
   transform-origin: center;
+  transition: transform 0.18s ease;
 }
 
-.map-route {
+.map-canvas svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.map-zoom-stack {
   position: absolute;
-  left: 25%;
-  top: 40%;
-  width: 55%;
-  height: 28%;
-  border-top: 5px dashed var(--green);
-  border-right: 5px dashed var(--green);
-  pointer-events: none;
-}
-
-.map-route.blocked {
-  border-top-color: #b32c30;
-}
-
-.map-marker {
-  position: absolute;
-  z-index: 3;
-  border-radius: 24px;
-  border: 2px solid white;
-  padding: 5px 9px;
-  color: white;
-  font-size: .78rem;
-  font-weight: 750;
-  box-shadow: 0 2px 8px #14263844;
-}
-
-.map-marker.zone {
-  background: var(--green);
-  left: 17%;
-  top: 23%;
-}
-
-.map-marker.exit {
-  background: var(--blue);
-  right: 8%;
-  bottom: 14%;
-}
-
-.map-marker.risk {
-  background: var(--danger);
-  right: 26%;
-  top: 27%;
-}
-
-.map-controls {
+  right: 12px;
+  bottom: 12px;
   display: flex;
-  gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+}
+
+.map-zoom-stack button {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: transparent;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.map-zoom-stack button:first-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.map-zoom-stack button:hover {
+  background: var(--blue-pale);
+  color: var(--blue);
 }
 
 .map-legend {
-  font-size: .78rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.78rem;
   color: var(--muted);
+  margin: 8px 0 14px;
 }
 
-/* Alternativa ficticia a ruta marcada como obstruida. */
-.map-route.alternative {left:14%;top:48%;width:65%;height:38%;border-top:0;border-left:5px dashed var(--green);border-bottom:5px dashed var(--green);border-right:5px dashed var(--green);}
+.legend-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
 
-.map-marker.risk.caution {background:var(--warning);color:var(--text);}
-.map-marker.risk.critical {background:var(--danger);}
-.map-marker.risk.resolved {background:var(--green);}
+.legend-dot::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
 
-/* HU-045: desplazamiento accesible mediante botones; el plano continúa siendo ficticio. */
-.map-layout { transform: translate(var(--pan-x, 0px),var(--pan-y, 0px)) scale(var(--zoom,1)); }
-.map-pan-controls { display:flex; align-items:center; flex-wrap:wrap; gap:4px; }
-.map-pan-controls .btn { min-width:40px; min-height:40px; }
-.map-marker.risk { max-width:84px; overflow-wrap:anywhere; }
+.legend-dot.red::before { background: var(--danger); }
+.legend-dot.green::before { background: var(--green); }
+.legend-dot.orange::before { background: var(--warning); }
+.legend-dot.blue::before { background: var(--blue); }
+
+.map-svg-hit {
+  cursor: pointer;
+}
+
+.map-svg-hit:hover {
+  opacity: 0.85;
+}
+
+.route-steps-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.route-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.route-step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.8rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.route-steps-card { padding:12px; gap:8px; }
+.route-step-item { align-items:center; gap:8px; font-size:.83rem; line-height:1.4; }
+.route-step-num { width:22px;height:22px; font-weight:600; }
+
+/* HU-034: ampliar el esquema y la lectura de los pasos sin distorsionar el SVG. */
+.app-shell[data-panel="ruta"] .map-shell { padding:4px; margin-bottom:16px; }
+.app-shell[data-panel="ruta"] .route-steps-card { padding:14px; gap:10px; }
+.app-shell[data-panel="ruta"] .route-step-item { font-size:.9rem; line-height:1.45; }
+.app-shell[data-panel="ruta"] .route-step-num { width:24px; height:24px; }
+.map-svg-hit:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
