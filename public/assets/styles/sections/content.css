@@ -928,3 +928,8 @@
 /* Ronda 4: HU-002, únicamente el vínculo de continuidad. */
 #problema > .container > .text-link { margin-top: 24px; font-size: 1.05rem; gap: 8px; }
 #problema .problem-link-arrow { width: 19px; height: 19px; flex: 0 0 19px; }
+
+/* Ajuste de ritmo vertical entre secciones consecutivas */
+#segmentos { padding-top: 56px; }
+#recursos { padding-bottom: 44px; }
+#contacto { padding-top: 44px; }
