@@ -1185,11 +1185,16 @@
     });
     $('#drawer-close')?.addEventListener('click', closeDrawer);
     backdrop?.addEventListener('click', closeDrawer);
+    let navLockUntil = 0;
+    const setActiveNav = href => $$('a', nav).forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === href ? 'location' : 'false'));
+
     $$('a', nav).forEach(a => a.addEventListener('click', () => {
       closeDrawer();
-      $$('a', nav).forEach(x => x.removeAttribute('aria-current'));
-      a.setAttribute('aria-current', 'location');
+      navLockUntil = Date.now() + 900;
+      setActiveNav(a.getAttribute('href'));
     }));
+    window.addEventListener('wheel', () => { navLockUntil = 0; }, { passive: true });
+    window.addEventListener('touchstart', () => { navLockUntil = 0; }, { passive: true });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('is-open')) closeDrawer(); });
 
     /* Scrollspy para mantener el menú del header sincronizado con la sección visible */
@@ -1213,10 +1218,10 @@
             updateBackTopVisibility();
             return;
           }
-          if (!entry.isIntersecting) return;
+          if (!entry.isIntersecting || Date.now() < navLockUntil) return;
           const map = navSections.find(s => s.id === entry.target.id);
           if (!map) return;
-          $$('a', nav).forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === map.href ? 'location' : 'false'));
+          setActiveNav(map.href);
         });
       }, { rootMargin: '-25% 0px -55% 0px', threshold: 0.01 });
 
@@ -1226,8 +1231,8 @@
     }
 
     window.addEventListener('scroll', () => {
-      if ((window.scrollY || document.documentElement.scrollTop) < 160) {
-        $$('a', nav).forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#inicio' ? 'location' : 'false'));
+      if (Date.now() >= navLockUntil && (window.scrollY || document.documentElement.scrollTop) < 160) {
+        setActiveNav('#inicio');
       }
       updateBackTopVisibility();
     }, { passive: true });
