@@ -595,9 +595,16 @@
   border-radius: 50%;
   background: var(--blue-pale);
   color: var(--blue);
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
+}
+
+.testimonial-avatar svg {
+  width: 20px;
+  height: 20px;
+  display: block;
 }
 
 .testimonial-author strong {
@@ -606,7 +613,7 @@
   color: var(--text);
 }
 
-.testimonial-author span {
+.testimonial-author > div span {
   display: block;
   font-size: 0.82rem;
   color: var(--muted);
