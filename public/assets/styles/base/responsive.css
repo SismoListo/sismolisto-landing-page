@@ -301,7 +301,6 @@
   #como-funciona .step-card h3, #funcionalidades .feature-card h3 { font-size:18px; }
   #como-funciona .step-card p, #funcionalidades .feature-card p { font-size:16px; }
   #problema .problem-stat-card { min-height:184px; }
-  #problema { min-height:826px; }
 }
 
 /* Ronda 4: preservar la navegación aprobada; solo dar aire extra si hay ancho. */
