@@ -1,16 +1,18 @@
+# Entornos, cachés y herramientas locales
 __pycache__/
 *.py[cod]
-.DS_Store
-.vscode/
+.playwright/
 node_modules/
 
-# Generated checks and local tooling
-__pycache__/
-*.pyc
-.playwright/
+# Archivos de sistema e IDEs
 .DS_Store
-
-# IDE output and local challenge checks
+Thumbs.db
+.vscode/
 .idea/
-__pycache__/
+
+# Artefactos de QA, respaldos y archivos temporales
 evidence/
+docs/implementation/
+*.patch
+*.zip
+*.log
