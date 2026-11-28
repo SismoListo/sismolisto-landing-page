@@ -291,11 +291,12 @@
 }
 @media (min-width:1024px) {
   html { scroll-padding-top:74px; }
-  #problema > .container, #como-funciona > .container, #funcionalidades > .container, #preguntas > .container, .site-footer > .container { max-width:1248px; }
+  .section > .container, .site-footer > .container { max-width:1248px; }
   #problema, #como-funciona, #funcionalidades, #preguntas { padding-top:56px; }
-  #problema .section-heading h2, #como-funciona .section-heading h2, #funcionalidades .section-heading h2, #preguntas .section-heading h2 { font-size:36px; font-weight:700; }
-  #problema .section-heading p { font-size:18px; }
-  #problema .eyebrow, #como-funciona .eyebrow, #funcionalidades .eyebrow, #preguntas .eyebrow { margin-bottom:24px; letter-spacing:0; font-size:14px; }
+  .section .section-heading { max-width:none; margin-bottom:28px; }
+  .section .section-heading h2, #problema .section-heading h2, #como-funciona .section-heading h2, #funcionalidades .section-heading h2 { max-width:none; font-size:36px; font-weight:700; letter-spacing:-.01em; line-height:1.3; }
+  .section .section-heading p { max-width:none; font-size:18px; line-height:1.5; }
+  .section .eyebrow { margin-bottom:24px; letter-spacing:0; font-size:14px; }
   #problema .problem-stats-grid, #como-funciona .steps-grid, #funcionalidades .features-grid { gap:24px; }
   #como-funciona .step-card { padding:24px; }
   #como-funciona .step-card h3, #funcionalidades .feature-card h3 { font-size:18px; }
