@@ -1,8 +1,68 @@
-# SismoListo — Landing Page (Challenge WebStorm / AV2)
+# SismoListo
 
-Landing Page responsive del proyecto académico **SismoListo**, desarrollado en el curso IHC y Tecnologías Móviles de la UPC (2026-2). Su finalidad es representar actividades de preparación situacional ante sismos para **estudiantes universitarios** y **trabajadores de oficina**. Los escenarios, mapas y rutas son ficticios y **no son instrucciones validadas para una emergencia real**.
+Landing Page y experiencia web interactiva de **SismoListo**, solución académica de preparación situacional ante sismos desarrollada en el curso **1ASI0385 — IHC y Tecnologías Móviles** de la Universidad Peruana de Ciencias Aplicadas (UPC, 2026-2).
 
-## Autores del equipo
+- **Sitio publicado (GitHub Pages):** https://sismolisto.github.io/sismolisto-landing-page/
+- **Versión oficial:** `v1.1.0` (27 de noviembre de 2026)
+
+## Propuesta de valor
+
+SismoListo ayuda a reconocer riesgos en espacios habituales, identificar zonas seguras, consultar rutas situacionales, practicar decisiones bajo presión mediante micro-simulacros de 60 segundos y dar seguimiento al progreso personal de preparación.
+
+## Segmentos objetivo
+
+- **Estudiantes universitarios:** evaluación rápida al cambiar de aula o laboratorio, zonas seguras por pabellón y micro-simulacros breves entre clases.
+- **Trabajadores de oficina:** identificación de objetos que pueden caer, rutas alternas por piso y checklist de preparación personal.
+
+## Funcionalidades principales
+
+- **Landing Page informativa y educativa:** propuesta de valor, problemática sísmica en Lima y Callao, proceso en 4 pasos, vista previa de funcionalidades, comparativa, beneficios filtrables, testimonios, recursos preventivos, guías descargables, preguntas frecuentes y contacto.
+- **Experiencia móvil interactiva integrada:**
+  - Elección de espacio con selectores dependientes (`Sede`, `Pabellón`, `Piso`, `Ambiente`) y alta de espacios personalizados.
+  - Evaluación guiada del entorno en 5 pasos con validación obligatoria y guardado de avance.
+  - Registro y edición de riesgos con fotografía o mediante `Omitir foto` y descripción.
+  - Mapa interactivo con filtros (`Todo`, `Riesgos`, `Zonas seguras`, `Rutas`), zoom, detalle por marcador y cálculo de ruta normal o alterna.
+  - Micro-simulacros de 60 segundos con situación inicial, imprevisto, temporizador, pausa/continuación y retroalimentación inmediata.
+  - Checklist personal con hoja inferior para agregar ítems, historial filtrable, recomendaciones priorizadas y tablero `Mi preparación`.
+
+## Tecnologías
+
+- **HTML5** semántico y accesible.
+- **CSS3** modular (20 hojas bajo `public/assets/styles/`, sin frameworks externos) con diseño responsive verificado de 320 px a 1440 px y orientación horizontal.
+- **JavaScript** nativo (ES Modules) con persistencia local en navegador.
+- **Tipografía:** Inter Variable alojada localmente (`public/assets/fonts/inter/`, licencia SIL OFL 1.1).
+
+## Estructura del proyecto
+
+```text
+.github/
+  workflows/deploy-pages.yml   # Despliegue automático de public/ en GitHub Pages
+public/
+  index.html                   # Punto de entrada único
+  favicon.ico
+  assets/
+    fonts/inter/               # Fuente Inter Variable (.woff2) y licencia SIL OFL 1.1
+    icons/                     # Favicon SVG
+    images/                    # Recursos gráficos e ilustraciones
+    scripts/                   # main.js, app.js y acceptance.js
+    styles/                    # styles.css y 20 módulos CSS por responsabilidad
+CHANGELOG.md
+CONTRIBUTING.md
+README.md
+VERSION.md
+```
+
+## Ejecución local
+
+Desde la raíz del repositorio:
+
+```powershell
+py -m http.server 8000 --directory public
+```
+
+Luego abrir `http://localhost:8000/` en el navegador. No requiere backend ni instalación de dependencias externas para su ejecución.
+
+## Equipo
 
 - Aguilar Aguayo, Jeferson Renzo
 - Alminagorda Capcha, Gian Franco
@@ -11,68 +71,6 @@ Landing Page responsive del proyecto académico **SismoListo**, desarrollado en 
 - Jimenez Abarca, Cristian John
 - Vallejos Salazar, Dusting Jhair
 
-## Funcionalidades académicas
+## Advertencia académica
 
-Navegación y CTA, explicación del producto, elección de espacio, evaluación guiada, registro de riesgos, mapa simulado, micro-simulacros, checklist, progreso, formularios y estados de retroalimentación. Se utilizan **HTML5, CSS3 y JavaScript** sin CSS frameworks, con módulos independientes y estados de demostración en navegador.
-
-## Estructura principal
-
-```text
-public/
-  index.html
-  favicon.ico
-  assets/
-    styles/styles.css   # Entrada a los 20 módulos CSS
-    scripts/main.js     # Entrada a app.js y acceptance.js
-    images/
-    fonts/
-    icons/
-docs/                   # Auditorías y evidencias académicas
-.github/workflows/      # Configuración futura de GitHub Pages para public/
-tests/                  # Comprobaciones locales (ver nota de alcance)
-README.md
-CHANGELOG.md
-VERSION.md
-CONTRIBUTING.md
-requirements-dev.txt
-```
-
-**No existe un `index.html` paralelo en la raíz**: el único punto de entrada de la web es `public/index.html`.
-
-## Ejecutar localmente desde WebStorm o VS Code
-
-Desde la raíz del repositorio:
-
-```powershell
-py -m http.server 8000 --directory public
-```
-
-Abrir `http://localhost:8000/`. La mayoría de las funciones de demostración se mantienen en el navegador; no requiere servidor de autenticación, correo electrónico ni GPS real.
-
-Para pruebas estructurales y humo local:
-
-```powershell
-py tests/test_structure.py
-py -m pip install -r requirements-dev.txt
-py -m playwright install chromium
-py tests/test_ui.py
-```
-
-## GitFlow y publicación
-
-Repositorio del equipo: https://github.com/SismoListo/sismolisto-landing-page
-
-Trabajar en una rama `feature/*` nacida de `develop` y enviar Pull Request a `develop`. **No sustituir el contenido de la rama `main` ni modificar la configuración de GitHub Pages hasta verificar el cambio de despliegue**.
-
-La carpeta `public` se publica mediante el workflow `.github/workflows/deploy-pages.yml`, una vez seleccionado **Settings → Pages → Source: GitHub Actions** y aprobada la integración a `main`. Si GitHub Pages continúa en `Deploy from a branch: main /(root)`, no publicará correctamente esta nueva estructura.
-
-Repositorio separado para Gherkin: https://github.com/JeferSomBlan/sismolisto-acceptance-tests
-
-## Documentación y advertencias
-
-- `docs/MIGRACION_WEBSTORM_PUBLIC.md`: trazabilidad de archivos movidos, validación y despliegue.
-- `docs/README_AV2_ORIGINAL_ANTES_MIGRACION.md`: README anterior conservado por trazabilidad.
-- `CHANGELOG.md` y `VERSION.md`: historial y versión en preparación.
-- `CONTRIBUTING.md`: convenciones de ramas y commits.
-- Los reportes de pruebas dentro de `docs/test-logs` son **históricos**, no acreditan automáticamente la ejecución de esta migración.
-- Algunos criterios HU están representados parcialmente; no presentar las simulaciones como servicios reales ni rutas institucionales validadas.
+Esta aplicación es un prototipo académico. El registro, inicio de sesión, formulario de contacto, modo sin conexión, planos esquemáticos y rutas de evacuación son **simulaciones locales en navegador** y **no sustituyen planos oficiales, señalización institucional ni protocolos de emergencia de INDECI o Defensa Civil**.

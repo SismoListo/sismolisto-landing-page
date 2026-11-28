@@ -1,178 +1,817 @@
-/* features/experience.css — SismoListo, estilos por responsabilidad. */
-
+/* features/experience.css — Experiencia móvil interactiva fiel a los 94 mockups Figma (HU-031 a HU-050). */
 .experience-section {
-  background: #f5f8fc;
+  background: var(--blue-tint);
+  border-top: 1px solid #e6eef8;
+  border-bottom: 1px solid #e6eef8;
 }
 
-.app-shell {
-  background: #fff;
-  border: 1px solid #d5e1ed;
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-}
-
-.app-top {
-  border-bottom: 1px solid var(--border);
-  padding: 22px 25px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.app-top .app-kicker {
-  margin-bottom: 4px;
-}
-
-.app-top h3 {
-  margin: 0;
-  font-size: 1.45rem;
-}
-
-.demo-chip {
-  font-size: .72rem;
-  font-weight: 750;
-  color: #256339;
-  background: #e6f5eb;
-  padding: 7px 10px;
-  border-radius: 999px;
-}
-
-.app-layout {
+.experience-workspace {
   display: grid;
-  grid-template-columns: 215px minmax(0,1fr);
-  min-height: 480px;
+  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.experience-sidebar {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.experience-sidebar h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.experience-sidebar p {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.5;
 }
 
 .app-tabs {
-  padding: 17px 10px;
-  background: #f8fbfe;
-  border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
 }
 
 .app-tab {
   text-align: left;
-  border: none;
-  border-radius: 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
   background: transparent;
-  color: #475e74;
-  padding: 11px 14px;
-  font-size: .85rem;
-  font-weight: 650;
+  color: var(--text);
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.15s, color 0.15s;
 }
 
-.app-tab:hover,.app-tab:focus-visible {
-  background: var(--blue-pale);
+.app-tab:hover {
+  background: var(--blue-tint);
 }
 
 .app-tab.is-active {
-  background: #e4f0ff;
+  background: var(--blue-pale);
   color: var(--blue);
-  box-shadow: inset 3px 0 var(--blue);
+  border-color: #bbdefb;
+}
+
+.app-tab-hu {
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.demo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--blue);
+  background: var(--blue-pale);
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+/* Marco móvil fiel a 360x800 */
+.mobile-stage {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  width: 100%;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 360px;
+  height: 760px;
+  background: #ffffff;
+  border: 8px solid #0f172a;
+  border-radius: 34px;
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.m-fab[hidden],
+.app-shell.is-flow-screen .mobile-app-nav,
+.app-shell.is-flow-screen .m-fab {
+  display: none !important;
+}
+
+.app-shell.is-flow-screen .app-content {
+  padding-bottom: 24px;
+}
+
+.mobile-statusbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text);
+  background: #ffffff;
+  flex-shrink: 0;
 }
 
 .app-content {
-  padding: 28px;
+  flex: 1;
+  padding: 10px 18px 86px;
+  overflow-y: auto;
   min-width: 0;
 }
 
+.m-eval-error {
+  color: var(--danger);
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin: -4px 0 12px;
+}
+
+.btn-safe {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+.btn-safe:hover {
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+  color: #ffffff;
+}
+
 .app-content h3 {
-  font-size: 1.28rem;
+  font-size: 1.32rem;
+  font-weight: 800;
+  margin: 0 0 4px;
+  color: var(--text);
 }
 
 .app-content h4 {
-  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 10px;
+  color: var(--text);
 }
 
-.app-content p {
-  font-size: .91rem;
+.m-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 
-.app-grid {
+.m-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.m-back-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 1.2rem;
   display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 16px;
+  place-items: center;
+  cursor: pointer;
 }
 
-.app-card,.app-panel {
-  padding: 18px;
-  background: #fff;
+.m-back-btn:hover {
+  background: var(--soft);
+}
+
+.m-sub {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+
+.m-progress-card {
+  background: var(--blue-pale);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.m-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-size: 0.94rem;
+  margin-bottom: 8px;
+}
+
+.m-progress-pct {
+  color: var(--blue);
+  font-weight: 800;
+}
+
+.progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #dbe6f3;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--blue);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.progress-fill.is-orange {
+  background: var(--warning);
+}
+
+.progress-fill.is-green {
+  background: var(--green);
+}
+
+/* HU-048: Tarjeta naranja Continúa donde te quedaste */
+.m-resume-card {
+  background: var(--warning-pale);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.m-resume-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--warning);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.m-resume-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 6px 0 8px;
+}
+
+.m-resume-meta strong {
+  color: var(--warning);
+}
+
+.m-resume-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* HU-044: Grilla 2x2 Accesos rápidos */
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.quick-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 14px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.quick-card:hover {
+  border-color: var(--blue);
+  box-shadow: 0 4px 12px rgba(21, 101, 192, 0.08);
+}
+
+.quick-card strong {
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+.quick-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.quick-icon.blue { background: var(--blue-pale); color: var(--blue); }
+.quick-icon.green { background: var(--green-pale); color: var(--green); }
+.quick-icon.orange { background: var(--warning-pale); color: var(--warning); }
+.quick-icon.red { background: var(--danger-pale); color: var(--danger); }
+
+/* HU-031 / HU-036: Tarjetas de opción A/B/C */
+.choice-list {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.choice-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.choice-card:hover {
+  border-color: var(--blue);
+}
+
+.choice-card.is-selected {
+  border-color: var(--blue);
+  background: var(--blue-pale);
+}
+
+.choice-card.is-correct {
+  border-color: var(--green);
+  background: var(--green-pale);
+}
+
+.choice-card.is-wrong {
+  border-color: var(--danger);
+  background: var(--danger-pale);
+}
+
+.choice-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 0.82rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.choice-card.is-selected .choice-badge {
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.choice-card.is-correct .choice-badge {
+  background: var(--green);
+  color: #ffffff;
+}
+
+/* HU-038: Checklist cards */
+.check-item-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--white);
+  cursor: pointer;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.check-item-card.is-done {
+  background: var(--green-pale);
+  border-color: var(--green);
+  color: var(--green);
+  font-weight: 600;
+}
+
+.check-item-card input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--green);
+  flex-shrink: 0;
+}
+
+/* Tarjetas de lista (Perfil, Historial, Zonas, Alertas, Recomendaciones) */
+.m-list {
+  display: grid;
+  gap: 10px;
+}
+
+.m-row-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  width: 100%;
+  font-family: inherit;
+}
+
+.m-row-card.is-clickable {
+  cursor: pointer;
+}
+
+.m-row-card.is-clickable:hover {
+  border-color: var(--blue);
+}
+
+.m-row-card.is-safe {
+  border-color: var(--green);
+}
+
+.m-row-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.m-row-text strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.m-row-text small {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* KPIs 3 columnas (Resultados / Resumen) */
+.m-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.m-kpi-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 10px;
+  text-align: left;
+}
+
+.m-kpi-val {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.m-kpi-val.green { color: var(--green); }
+.m-kpi-val.red { color: var(--danger); }
+.m-kpi-val.blue { color: var(--blue); }
+
+.m-kpi-card small {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+/* Alert banner / Imprevisto */
+.m-banner {
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+  font-size: 0.88rem;
+}
+
+.m-banner.danger {
+  background: var(--danger-pale);
+  color: var(--text);
+}
+
+.m-banner.danger strong {
+  color: var(--danger);
+}
+
+.m-banner.safe {
+  background: var(--green-pale);
+  color: var(--text);
+}
+
+.m-banner.safe strong {
+  color: var(--green);
+}
+
+.m-banner.info {
+  background: var(--blue-pale);
+  color: var(--text);
+}
+
+/* HU-035: FAB flotante en Inicio */
+.m-fab {
+  position: absolute;
+  right: 16px;
+  bottom: 74px;
+  z-index: 5;
+  background: var(--blue);
+  color: #ffffff;
+  border: 0;
+  border-radius: 999px;
+  padding: 11px 16px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(21, 101, 192, 0.35);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.m-fab:hover {
+  background: var(--blue-dark);
+}
+
+/* HU-044: Barra de navegación inferior fija (4 pestañas) */
+.mobile-app-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  background: #ffffff;
+  padding: 6px 8px 8px;
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
+}
+
+.mobile-app-nav button {
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 2px;
+  cursor: pointer;
+}
+
+.mobile-app-nav .nav-pill-icon {
+  width: 48px;
+  height: 28px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  transition: background 0.15s;
+}
+
+.mobile-app-nav button[aria-current="page"] {
+  color: var(--blue);
+}
+
+.mobile-app-nav button[aria-current="page"] .nav-pill-icon {
+  background: var(--blue-pale);
+  color: var(--blue);
+}
+
+/* Zona foto en Reportar riesgo (HU-032) */
+.m-photo-box {
+  background: #b0bec5;
+  border-radius: 12px;
+  height: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.m-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.m-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 14px;
+}
+
+.m-chip {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.m-chip.is-selected {
+  background: var(--blue-pale);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.m-chip.is-caution {
+  background: var(--warning-pale);
+  border-color: var(--warning);
+  color: var(--warning-text);
+}
+
+.m-chip.is-critical {
+  background: var(--danger-pale);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.safety-note {
+  margin-top: 24px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.app-card {
+  padding: 16px;
+  background: #ffffff;
   border: 1px solid var(--border);
   border-radius: 12px;
 }
 
-.app-card.soft {
-  background: #f8fbff;
-}
-
-.app-card strong,.app-card b {
-  display: block;
-}
-
-.mini-metric {
-  font-size: 2rem;
-  color: var(--blue);
-  font-weight: 800;
-  line-height: 1.15;
-}
-
-.muted {
-  color: var(--muted);
-}
-
-.small {
-  font-size: .8rem !important;
-}
-
-.app-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin-bottom: 17px;
-}
-
-.app-heading h3 {
-  margin-bottom: 0;
-}
-
-.align-right {
-  text-align: right;
+.spacer-top {
+  margin-top: 14px;
 }
 
 .stack {
   display: grid;
-  gap: 12px;
+  gap: 10px;
 }
 
-.buttons-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
+.muted { color: var(--muted); }
+.small { font-size: 0.84rem; }
 
-.checkbox-row {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  padding: 11px 0;
-  border-bottom: 1px solid var(--border);
-}
+/* Mobile references have 360 × 800 CSS px of content; do not shrink text with a fake device frame. */
+.app-shell { width:360px; max-width:100%; height:800px; border:1px solid var(--border); border-radius:0; box-shadow:none; }
+.mobile-statusbar { padding:10px 16px 5px; font-weight:600; }
+.app-content { padding:8px 16px 64px; }
+.app-shell.is-flow-screen .app-content { padding-bottom:20px; }
+.app-content h3 { font-weight:600; font-size:1.2rem; }
+.m-topbar h3 { font-weight:600; }
+.m-topbar { margin-bottom:12px; }
+.m-topbar-left { gap:6px; }
+.m-back-btn { width:32px;height:36px; flex-shrink:0; }
+.m-back-btn svg { width:23px;height:23px; }
+.app-content .m-home-greeting { font-weight:600;font-size:1.16rem; }
+.m-progress-card { padding:12px; border-radius:12px; margin-bottom:14px; }
+.m-progress-head { font-weight:600; font-size:.9rem; }
+.m-progress-pct { font-weight:600; }
+.m-home-progress-help { font-size:.79rem; margin:7px 0 10px; }
+.app-shell[data-panel="inicio"] .m-progress-card .btn { font-weight:500; min-height:44px; }
+.quick-card { padding:12px; gap:8px; min-height:96px; }
+.quick-card strong { font-weight:600; }
+.quick-icon { width:38px; height:38px; flex-shrink:0; }
+.quick-icon svg { width:24px;height:24px; }
+.m-eval-icon { width:52px;height:52px;margin-bottom:14px; }
+.m-eval-icon svg { width:32px;height:32px; }
+.choice-badge { background:#e8edf1; font-weight:600; }
+.choice-card { padding:10px 12px; gap:10px; min-height:50px; }
+.m-row-card { padding:10px; gap:8px; }
+.m-row-left { gap:8px; min-width:0; }
+.m-row-text strong { font-weight:600; }
+.app-shell[data-panel="zonas"] .m-row-text strong { font-size:.82rem; line-height:1.3; }
+.app-shell[data-panel="zonas"] .m-row-card .quick-icon { width:32px;height:32px; }
+.app-shell[data-panel="zonas"] .m-row-card .quick-icon svg { width:20px;height:20px; }
+.m-meeting-card .m-route-link { flex-shrink:0; white-space:nowrap; font-size:.8rem; padding:8px 2px; }
+.app-shell[data-panel="zonas"] .m-chips-wrap { gap:4px; flex-wrap:wrap; }
+.app-shell[data-panel="zonas"] .m-chip { padding:5px 8px; }
+.m-route-warning { display:flex; align-items:flex-start; gap:8px; padding:12px; }
+.m-alert-symbol { color:var(--danger); flex:0 0 22px; }
+.m-alert-symbol svg {width:22px;height:22px;}
+.m-route-summary { display:flex; align-items:center; gap:12px; padding:12px; }
+.m-route-summary > span { font-size:.8rem; line-height:1.35; }
+.m-sim-clock { display:inline-flex; align-items:center;gap:8px;color:var(--blue);font-size:1.35rem; }
+.m-sim-clock svg { width:23px;height:23px; }
+.app-shell[data-panel="practica"] .choice-card { min-height:48px; padding:9px 10px; }
+.app-shell[data-panel="mi-preparacion"] .app-card { padding:12px; }
+.app-shell[data-panel="mi-preparacion"] .m-prep-level { font-size:.9rem; }
+.app-shell[data-panel="mi-preparacion"] .m-topbar h3 { font-weight:500; }
 
-.checkbox-row input {
-  margin-top: 7px;
-}
+.m-photo-box.is-empty { background:#fff; border:1px dashed #cbd5e1; color:var(--muted); height:138px; }
+.m-photo-box.has-photo { height:138px; }
+.m-skip-photo { margin:0 0 12px; }
+#risk-form [hidden] { display:none; }
+.m-banner.situation { background:#fff3e0; color:var(--text); }
+.m-sim-label { display:block; font-size:.76rem; margin-bottom:4px; color:var(--warning-text); }
+.m-banner.danger .m-sim-label { color:var(--danger); }
+.m-sim-situation { color:var(--text); font-size:1rem; font-weight:500; line-height:1.4; margin:0; }
+.app-shell[data-panel="practica"] .m-progress-card { padding:16px; }
+.app-shell[data-panel="practica"] .m-sim-clock { font-size:1.9rem; line-height:1.2; }
+.app-shell[data-panel="practica"] .choice-card { font-size:.95rem; line-height:1.4; }
+.app-shell[data-panel="practica"] .m-topbar h3 {font-size:1.15rem!important;}
+.app-content { min-height:0; }
+.mobile-app-nav { position:static; flex-shrink:0; }
+.app-shell[data-panel="zonas"] .m-row-text strong { font-size:.86rem; }
 
-/* HU-044: barra inferior solamente en la experiencia móvil de la demostración. */
-.mobile-app-nav { display:none; }
-@media (max-width:800px) {
-  .mobile-app-nav { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid var(--border); background:#fff; }
-  .mobile-app-nav button { padding:13px 3px; border:0; background:transparent; font:inherit; font-size:.88rem; font-weight:650; color:var(--text); min-height:50px; }
-  .mobile-app-nav button[aria-current="page"] { color:var(--blue); background:var(--blue-pale); box-shadow:inset 0 -3px var(--blue); }
-  .mobile-app-nav button:focus-visible {outline:3px solid var(--blue);outline-offset:-3px;}
-}
+/* Ronda 4 — ajustes locales sin alterar el sistema visual aprobado. */
+.m-choose-question { margin: 22px 0 12px; font-size: 1.25rem !important; font-weight: 700 !important; }
+.m-choose-hint { margin-bottom: 17px; }
+#choose-space-form { gap: 12px; }
+#choose-space-form .field-group { gap: 6px; }
+#choose-space-form .field-group label, #risk-form label[for="risk-desc"] { font-weight: 400; }
+#choose-space-form select.field { appearance: none; padding-right: 36px; min-height: 48px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2335495e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E"); background-position: right 12px center; background-size: 18px 18px; background-repeat: no-repeat; }
+.m-eval-icon { width: 64px; height: 64px; display:grid; place-items:center; margin-bottom: 18px; }
+.m-eval-icon svg { width: 36px; height: 36px; display:block; }
+.app-content .m-eval-question { font-size: 1.34rem; line-height: 1.26; font-weight: 700; margin-bottom: 14px; }
+.m-eval-hint { margin-bottom: 18px; }
+.app-shell[data-panel="evaluar"] .choice-card { min-height: 56px; padding: 12px; }
+.app-shell[data-panel="evaluar"] .choice-list { gap: 12px; margin-bottom: 16px; }
+.app-shell[data-panel="evaluar"] .choice-badge { background: #dce3e9; }
+.app-shell[data-panel="evaluar"] .choice-card.is-selected .choice-badge { background: var(--blue); color:#fff; }
+.m-photo-box.is-empty > svg { width: 34px; height: 34px; color: var(--muted); }
+.m-skip-photo { border: 1px solid var(--blue); border-radius: 7px; padding: 7px 12px; min-height: 36px; display:inline-flex; align-items:center; background:#fff; }
+.m-skip-photo[aria-pressed="true"] { background: var(--blue-pale); }
+.app-shell[data-panel="zonas"] .m-chip[aria-pressed="true"] { border-color:var(--blue); font-weight:700; }
+.app-shell[data-panel="ruta"] .m-route-summary > strong { font-weight: 700; font-size:1.42rem !important; }
+.app-shell[data-panel="ruta"] .m-route-summary > span { font-size:.85rem; }
+.app-shell[data-panel="practica"] .m-sim-clock svg { width:24px; height:24px; flex-shrink:0; }
+.app-shell[data-panel="practica"] .m-progress-head > .small { font-weight:400; }
+.app-shell[data-panel="practica"] .m-progress-card { padding:16px; margin-bottom:18px; }
+.app-shell[data-panel="practica"] .m-banner.situation { background:var(--warning-pale); }
+.app-shell[data-panel="practica"] .m-banner { padding:16px; margin-bottom:18px; }
+.app-shell[data-panel="practica"] .m-sim-question { font-weight:700; margin:0 0 14px; font-size:1.02rem; }
+.app-shell[data-panel="practica"] .choice-card { min-height:58px; padding:12px; }
+.app-shell[data-panel="practica"] .choice-list { gap:12px; }
+.app-shell[data-panel="checklist"] .m-topbar, .app-shell[data-panel="mi-preparacion"] .m-topbar { margin-bottom:22px; }
+.app-shell[data-panel="checklist"] .m-topbar h3 { font-size:1.2rem !important; }
+.app-shell[data-panel="checklist"] .check-item-card { min-height:52px; font-weight:400; padding:12px 14px; }
+.check-item-card.is-done { font-weight:400; }
+.check-item-card input[type="checkbox"] { appearance:none; width:22px; height:22px; border:1.5px solid #697983; border-radius:5px; background:#fff; display:grid; place-content:center; margin:0; }
+.check-item-card input[type="checkbox"]:checked { border-color:var(--green); background:var(--green); }
+.check-item-card input[type="checkbox"]:checked::after { content:""; width:6px; height:11px; border:solid white; border-width:0 1.5px 1.5px 0; transform:rotate(45deg) translate(-1px,-1px); }
+.m-add-check { margin-top:12px; }
+#add-check-dialog { position:fixed; inset:auto 0 0; margin:0 auto; width:min(100%, 360px); max-height:90dvh; padding:16px 20px 22px; border-radius:24px 24px 0 0; }
+#add-check-dialog h3 { font-size:1.2rem; font-weight:700; margin:12px 0 14px; }
+#add-check-dialog .m-sub { font-size:.88rem; }
+#add-check-dialog label { font-size:.86rem; font-weight:400; }
+#add-check-dialog .m-sheet-handle { width:40px; height:4px; margin:0 auto; border-radius:4px; background:#d6d6d6; }
+#add-check-dialog .m-check-cancel { border-color:transparent; }
+@media (min-width:768px) { #add-check-dialog { inset:0; margin:auto; border-radius:18px; } }
+.m-profile-avatar { width:60px; height:60px; flex-shrink:0; }
+.m-profile-avatar svg { width:31px; height:31px; }
+.app-shell[data-panel="perfil"] .m-row-card { min-height:64px; padding:10px 12px; }
+.app-shell[data-panel="perfil"] .m-row-card .quick-icon { width:40px; height:40px; }
+.app-shell[data-panel="perfil"] .m-row-card .quick-icon svg { width:23px; height:23px; }
+.app-shell[data-panel="mi-preparacion"] .m-topbar h3 { font-weight:700; font-size:1.2rem !important; }
+.m-prep-summary { text-align:center; margin:10px 0 22px; }
+.m-prep-total { font-size:2.9rem; font-weight:700; color:var(--blue); line-height:1.12; }
+.app-shell[data-panel="mi-preparacion"] .app-card { min-height:112px; padding:14px; }

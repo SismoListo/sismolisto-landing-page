@@ -1,40 +1,30 @@
-
 # Registro de versiones — SismoListo
 
 ## Política de versionamiento
 
-Se aplica Semantic Versioning (MAJOR.MINOR.PATCH).
+Se aplica **Semantic Versioning** (`MAJOR.MINOR.PATCH`):
 
-- MAJOR: cambios incompatibles.
-- MINOR: nuevas funcionalidades compatibles.
-- PATCH: correcciones sin cambios de funcionalidad.
+- **MAJOR:** cambios incompatibles.
+- **MINOR:** nuevas funcionalidades y mejoras compatibles hacia atrás.
+- **PATCH:** correcciones menores sin cambios de funcionalidad.
 
-## Historial
+## Versión oficial actual
 
-| Versión | Fecha | Estado | Descripción |
-|---|---|---|---|
-| 0.1.0 | 2026-11-07 | Versión histórica publicada | Primera implementación del Landing Page, PR #4 |
-| 0.2.0 | Sin fecha de publicación confirmada | Etapa anterior de desarrollo | Correcciones de aceptación y simulaciones |
-| 1.0.0 | Pendiente de publicación | Versión actual preparada | Migración a la estructura `public/`, organización de archivos para WebStorm y configuración de despliegue mediante GitHub Actions |
+**`1.1.0`** (etiqueta `v1.1.0`, publicada el 27 de noviembre de 2026 — `America/Lima`).
 
-## Versión actual del proyecto
+### Criterio de versión
 
-1.0.0
+La última versión oficial publicada y etiquetada en `main` era `v1.0.0` (16 de noviembre de 2026, PR #9). La entrega TB2 aprobada incorpora fidelidad visual completa respecto a los mockups de Figma, tipografía Inter local con licencia SIL OFL 1.1, validaciones y flujos completos de la experiencia móvil de forma compatible con la estructura `public/`, por lo que corresponde la siguiente versión menor compatible: **`v1.1.0`**.
 
-Esta versión corresponde al proyecto reorganizado para el challenge de WebStorm. Incluye la estructura `public/`, los recursos HTML, CSS y JavaScript, y la preparación del despliegue mediante GitHub Actions.
+## Historial de versiones
 
-## Versión publicada de referencia
+| Versión | Tag | Fecha | Estado | Descripción |
+|---|---|---|---|---|
+| 0.1.0 | `v0.1.0` | 2026-11-07 | Publicada | Primera implementación del Landing Page (PR #4). |
+| 1.0.0 | `v1.0.0` | 2026-11-16 | Publicada | Migración a estructura `public/` y despliegue por GitHub Actions (PR #9). |
+| **1.1.0** | **`v1.1.0`** | **2026-11-27** | **Publicada** | **Versión aprobada TB2 (Ronda 4): fidelidad visual Figma, experiencia móvil completa, fuente Inter local (SIL OFL 1.1) y limpieza del repositorio.** |
 
-0.1.0 (versión histórica del Landing Page publicada mediante GitHub Pages; etiqueta `v0.1.0` comprobada anteriormente en GitHub).
+## Repositorio y sitio oficial
 
-La versión 1.0.0 todavía no se encuentra publicada oficialmente.
-
-## Próxima versión prevista
-
-1.0.0
-
-Pendiente de validar la implementación en WebStorm, integrar los cambios en `main`, comprobar el despliegue en GitHub Pages y crear la etiqueta `v1.0.0`.
-
-## Repositorio
-
-https://github.com/SismoListo/sismolisto-landing-page
+- Repositorio: https://github.com/SismoListo/sismolisto-landing-page
+- GitHub Pages: https://sismolisto.github.io/sismolisto-landing-page/
