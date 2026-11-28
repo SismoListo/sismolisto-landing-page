@@ -366,8 +366,11 @@ dialog::backdrop {
 .toast {
   position: fixed;
   left: 50%;
+  right: auto;
   bottom: 24px;
   transform: translateX(-50%);
+  width: max-content;
+  max-width: min(390px, calc(100vw - 32px));
   z-index: 60;
   background: #212121;
   color: #ffffff;
@@ -377,6 +380,8 @@ dialog::backdrop {
   font-weight: 600;
   display: flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 14px;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
 }
