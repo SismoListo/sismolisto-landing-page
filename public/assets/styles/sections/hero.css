@@ -180,7 +180,7 @@
 }
 
 /* HU-001: reference canvas: y=74–757; content x=120–1320. */
-.hero { background: #f7faff; padding: 64px 0; min-height: 683px; margin-bottom: 143px; }
+.hero { background: #f7faff; padding: 64px 0; min-height: 683px; margin-bottom: 24px; }
 .hero-grid { max-width: 1248px; grid-template-columns: minmax(0, 1fr) 290px; gap: 64px; }
 .hero-content { max-width: none; }
 .hero-pill { font-size: .86rem; font-weight: 600; padding: 5px 12px; margin-bottom: 26px; }
