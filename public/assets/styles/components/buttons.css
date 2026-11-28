@@ -1,19 +1,20 @@
-/* components/buttons.css — SismoListo, estilos por responsabilidad. */
-
+/* components/buttons.css — Botones fieles a Figma (#1565C0 primario, outline azul). */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
   text-align: center;
-  border: 1px solid transparent;
+  border: 1.5px solid transparent;
   border-radius: var(--radius-button);
   text-decoration: none;
-  font-size: 1rem;
-  font-weight: 750;
-  padding: 12px 18px;
-  min-height: 48px;
-  transition: background .15s,transform .15s;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 600;
+  padding: 12px 22px;
+  min-height: 46px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.12s;
 }
 
 .btn:active {
@@ -21,44 +22,67 @@
 }
 
 .btn-primary {
-  background: var(--green-dark);
-  color: white;
+  background: var(--blue);
+  color: #ffffff;
+  border-color: var(--blue);
 }
 
 .btn-primary:hover {
-  background: #11542b;
-  color: #fff;
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+  color: #ffffff;
 }
 
 .btn-secondary {
-  background: #fff;
-  border-color: #cbdced;
+  background: #ffffff;
+  border-color: var(--blue);
   color: var(--blue);
 }
 
 .btn-secondary:hover {
   background: var(--blue-pale);
+  color: var(--blue-dark);
 }
 
 .btn-outline {
-  background: white;
+  background: #ffffff;
   border-color: var(--blue);
   color: var(--blue);
 }
 
 .btn-outline:hover {
   background: var(--blue-pale);
+  color: var(--blue-dark);
+}
+
+.btn-ghost {
+  background: var(--soft);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.btn-ghost:hover {
+  background: #eef2f7;
 }
 
 .btn-danger {
-  background: #a91d31;
-  color: white;
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+}
+
+.btn-danger:hover {
+  background: #b71c1c;
 }
 
 .btn-mini {
-  padding: 8px 11px;
-  min-height: 36px;
-  font-size: .82rem;
+  padding: 8px 14px;
+  min-height: 38px;
+  font-size: 0.88rem;
+}
+
+.btn-full {
+  width: 100%;
 }
 
 .actions {
@@ -71,29 +95,72 @@
   border: 0;
   background: none;
   color: var(--blue);
-  font-size: .9rem;
-  font-weight: 750;
-  padding: 0;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 4px 0;
   text-decoration: none;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
 }
 
+.text-link:hover {
+  color: var(--blue-dark);
+  text-decoration: underline;
+}
+
+.chip-btn,
 .small-button {
-  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  min-height: 38px;
   border: 1px solid var(--border);
-  background: white;
-  border-radius: 8px;
+  background: var(--white);
+  border-radius: 999px;
   color: var(--text);
-  font-size: .85rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.chip-btn:hover,
+.small-button:hover {
+  border-color: var(--blue);
+}
+
+.chip-btn.is-selected,
+.small-button.is-selected {
+  background: var(--blue-pale);
+  color: var(--blue);
+  border-color: var(--blue);
+  font-weight: 600;
+}
+
+.chip-btn.is-selected::before {
+  content: "✓";
+  font-weight: 700;
 }
 
 button:disabled {
   cursor: not-allowed;
 }
 
-/* Estados visuales documentados: default, hover, pressed, focus, disabled. */
-.btn:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
-.btn:disabled,.btn[aria-disabled="true"] { opacity:.55; filter:grayscale(.25); cursor:not-allowed; box-shadow:none; }
+.btn:focus-visible,
+.chip-btn:focus-visible,
+.small-button:focus-visible,
+.text-link:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
 
-/* La CTA del encabezado debe leerse a tamaño real en desktop. */
-.nav-cta { flex-shrink:0; font-size:.96rem; min-height:48px; padding:12px 18px; }
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

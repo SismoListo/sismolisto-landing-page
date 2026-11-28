@@ -3,132 +3,973 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="SismoListo: preparación situacional ante sismos para estudiantes y trabajadores de oficina. Demostración académica interactiva.">
-  <meta name="theme-color" content="#1976d2">
+  <meta name="description" content="SismoListo: preparación situacional ante sismos para estudiantes universitarios y trabajadores de oficina. Evalúa tu espacio, identifica riesgos y practica con micro-simulacros de 60 segundos.">
+  <meta name="theme-color" content="#1565c0">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Poppins:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
   <title>SismoListo | Prepárate hoy. Actúa con más claridad</title>
   <link rel="stylesheet" href="assets/styles/styles.css">
 </head>
 
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- Header fiel a Figma (HU-017, HU-019, HU-028) -->
   <header class="site-header" id="inicio">
     <div class="container nav-shell">
-      <a class="brand" href="#inicio" aria-label="SismoListo, ir al inicio"><span class="brand-symbol" aria-hidden="true"></span><span class="brand-name" aria-hidden="true">SismoListo</span></a>
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú de navegación"><span aria-hidden="true">☰</span></button>
+      <a class="brand" href="#inicio" aria-label="SismoListo, ir al inicio">
+        <span class="brand-symbol" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+          </svg>
+        </span>
+        <span class="brand-name">SismoListo</span>
+      </a>
+
+      <div id="nav-backdrop" class="nav-backdrop" aria-hidden="true"></div>
+
       <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
-        <a href="#inicio" aria-current="location">Inicio</a><a href="#problema">Problema</a><a href="#como-funciona">Cómo funciona</a><a href="#simulacros">Simulacros</a><a href="#beneficios">Beneficios</a><a href="#recursos">Recursos</a><a href="#contacto">Contacto</a>
+        <div class="drawer-header">
+          <span class="brand">
+            <span class="brand-symbol" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+              </svg>
+            </span>
+            <span class="brand-name">SismoListo</span>
+          </span>
+          <button id="drawer-close" class="drawer-close" type="button" aria-label="Cerrar menú">✕</button>
+        </div>
+        <a href="#inicio" aria-current="location">Inicio</a>
+        <a href="#problema">Problema</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#simulacros">Simuladores</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#contacto">Contacto</a>
+        <div class="drawer-actions">
+          <button type="button" class="btn btn-primary btn-full open-register-trigger">Crear cuenta</button>
+          <button type="button" class="btn btn-outline btn-full open-login-trigger">Iniciar sesión</button>
+        </div>
       </nav>
-      <a class="btn btn-primary nav-cta" href="#experiencia">Comenzar mi preparación</a>
+
+      <div class="header-actions">
+        <button id="header-share-btn" class="header-icon-btn" type="button" aria-label="Compartir SismoListo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+        </button>
+        <button type="button" class="btn btn-outline open-login-trigger">Iniciar sesión</button>
+        <button type="button" class="btn btn-primary open-register-trigger">Crear cuenta</button>
+      </div>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú de navegación">
+        <span aria-hidden="true">☰</span>
+      </button>
     </div>
   </header>
+
   <main id="contenido">
-    <section class="hero section">
+    <!-- HU-001, HU-017, HU-018, HU-025: Hero -->
+    <section class="hero">
       <div class="container hero-grid">
         <div class="hero-content">
-          <span class="eyebrow">Preparación situacional ante sismos</span>
-          <h1>Prepárate hoy.<br><span>Actúa con más claridad.</span></h1>
-          <p class="lead">Identifica riesgos en tu aula u oficina, revisa información de zonas seguras y practica decisiones mediante micro-simulacros de 60 segundos.</p>
-          <div class="actions"><a class="btn btn-primary" href="#experiencia">Comenzar mi preparación</a><a class="btn btn-secondary" href="#como-funciona">Ver cómo funciona</a></div>
-          <p class="hero-subnote">Diseñado para estudiantes universitarios y trabajadores de oficina.</p>
+          <span class="hero-pill">Preparación sísmica situacional</span>
+          <h1>Prepárate hoy. Actúa con más <span class="hero-title-last">claridad</span></h1>
+          <p class="lead hero-lead-desktop">SismoListo te ayuda a evaluar tu aula u oficina, identificar riesgos y practicar decisiones con micro-simulacros de 60 segundos.</p>
+          <p class="lead hero-lead-mobile">Evalúa tu aula u oficina, identifica riesgos y practica con micro-simulacros de 60 segundos.</p>
+          <div class="actions">
+            <a class="btn btn-primary primary-cta-trigger" href="#experiencia">Comenzar mi preparación</a>
+            <a class="btn btn-secondary" href="#como-funciona">Ver cómo funciona</a>
+          </div>
+          <ul class="hero-checks">
+            <li>Gratis para estudiantes</li>
+            <li>60 segundos por práctica</li>
+            <li>Android y iOS</li>
+          </ul>
+          <div class="hero-mobile-visual" aria-hidden="true">
+            <span class="hero-mobile-shield">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+              </svg>
+            </span>
+          </div>
         </div>
-        <div class="hero-preview" aria-label="Vista previa ilustrativa de las funciones de SismoListo">
-          <div class="preview-top"><span class="preview-dot"></span><strong>Mi espacio</strong><span class="mini-label">Ejemplo</span></div>
-          <div class="preview-space"><div class="floor-label">AULA · ESCENARIO SIMULADO</div><div class="floor-grid"><span class="floor-point good" title="Zona segura referencial">Z</span><span class="floor-point caution" title="Riesgo de ejemplo">!</span><span class="floor-exit">SALIDA</span><span class="floor-route"></span></div></div>
-          <div class="preview-bottom"><div><small>Evaluación del entorno</small><strong>Reconocer riesgos</strong></div><span class="preview-pill">Iniciar evaluación</span></div>
+
+        <div class="hero-phone-wrap" aria-label="Vista previa de la aplicación móvil SismoListo">
+          <div class="hero-phone">
+            <p class="hero-phone-greeting" id="hero-phone-greeting">Hola, Gian</p>
+            <div class="hero-phone-progress">
+              <div class="hero-phone-progress-head">Tu preparación · <span id="hero-phone-pct">65</span> %</div>
+              <div class="hero-phone-bar"><span id="hero-phone-bar-fill"></span></div>
+            </div>
+            <div class="hero-phone-map">
+              <svg viewBox="0 0 240 160" role="img" aria-label="Plano esquemático de ejemplo con zona segura, ruta verde y riesgos">
+                <rect x="6" y="6" width="74" height="58" fill="#fff" stroke="#90a4ae" stroke-width="1.5" rx="3"/>
+                <rect x="80" y="6" width="76" height="58" fill="#fff" stroke="#90a4ae" stroke-width="1.5" rx="3"/>
+                <rect x="156" y="6" width="78" height="58" fill="#fff" stroke="#90a4ae" stroke-width="1.5" rx="3"/>
+                <rect x="6" y="96" width="110" height="58" fill="#fff" stroke="#90a4ae" stroke-width="1.5" rx="3"/>
+                <rect x="124" y="96" width="110" height="58" fill="#fff" stroke="#90a4ae" stroke-width="1.5" rx="3"/>
+                <rect x="3" y="68" width="5" height="24" fill="#2e7d32" rx="1"/>
+                <rect x="232" y="68" width="5" height="24" fill="#2e7d32" rx="1"/>
+                <rect x="126" y="14" width="22" height="20" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.5" rx="3"/>
+                <polyline points="112,42 112,80 232,80" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="43" cy="36" r="6" fill="#d32f2f"/>
+                <circle cx="112" cy="42" r="4.5" fill="#1565c0"/>
+                <circle cx="188" cy="126" r="6" fill="#f57c00"/>
+              </svg>
+            </div>
+            <button type="button" class="btn btn-primary hero-phone-cta" id="hero-start-sim">▶ Iniciar micro-simulacro</button>
+          </div>
         </div>
       </div>
     </section>
+
+
+    <!-- HU-003 & HU-025: Cómo funciona -->
+    <section id="como-funciona" class="section section-white">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Cómo funciona</span>
+          <h2>Tu preparación en 4 pasos</h2>
+        </div>
+        <div class="steps-grid" role="list">
+          <button type="button" class="step-card" data-step="0" aria-expanded="false">
+            <span class="step-no">1</span>
+            <h3>Elige tu espacio</h3>
+            <p>Selecciona tu aula, laboratorio u oficina.</p>
+          </button>
+          <button type="button" class="step-card" data-step="1" aria-expanded="false">
+            <span class="step-no">2</span>
+            <h3>Evalúa riesgos y zonas seguras</h3>
+            <p>Responde una evaluación guiada de 2 minutos.</p>
+          </button>
+          <button type="button" class="step-card" data-step="2" aria-expanded="false">
+            <span class="step-no">3</span>
+            <h3>Practica con micro-simulacros</h3>
+            <p>Toma decisiones en escenarios de 60 segundos.</p>
+          </button>
+          <button type="button" class="step-card" data-step="3" aria-expanded="false">
+            <span class="step-no">4</span>
+            <h3>Revisa tu progreso</h3>
+            <p>Mira tu nivel y qué te falta mejorar.</p>
+          </button>
+        </div>
+
+        <div id="step-detail" class="step-detail" role="region" aria-label="Detalle del paso seleccionado" hidden>
+          <div id="step-detail-phone" class="step-detail-phone" aria-hidden="true"></div>
+          <div class="step-detail-content">
+            <h3 id="step-detail-title">Paso 2: Evalúa riesgos y zonas seguras</h3>
+            <p id="step-detail-text">Desde Inicio eliges “Evaluar espacio”. La app te hace 5 preguntas sobre tu espacio: objetos que pueden caer, vidrios, salidas y zonas seguras. Al terminar, ves tus riesgos marcados en el mapa.</p>
+          </div>
+        </div>
+
+        <div class="section-next-action" id="how-next-action" hidden>
+          <a href="#experiencia" class="btn btn-primary primary-cta-trigger">Comenzar mi preparación</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- HU-004: Funcionalidades -->
+    <section id="funcionalidades" class="section soft-bg">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Funcionalidades</span>
+          <h2>Todo lo que puedes hacer con SismoListo</h2>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card" data-feature="evaluar">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1 14.5l-4-4 1.4-1.4L11 13.7l5.6-5.6 1.4 1.4z"/></svg>
+            </span>
+            <h3>Evaluación del entorno</h3>
+            <p>Identifica objetos que pueden caer, vidrios y salidas bloqueadas.</p>
+            <button class="text-link open-feature-preview" data-feature="evaluar" type="button">Ver más <span aria-hidden="true">›</span></button>
+          </article>
+          <article class="feature-card" data-feature="zonas">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5z"/></svg>
+            </span>
+            <h3>Mapa de zonas seguras y rutas</h3>
+            <p>Ubica zonas seguras, salidas y rutas alternas.</p>
+            <button class="text-link open-feature-preview" data-feature="zonas" type="button">Ver más <span aria-hidden="true">›</span></button>
+          </article>
+          <article class="feature-card" data-feature="practica">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+            <h3>Micro-simulacros</h3>
+            <p>Practica decisiones rápidas con retroalimentación inmediata.</p>
+            <button class="text-link open-feature-preview" data-feature="practica" type="button">Ver más <span aria-hidden="true">›</span></button>
+          </article>
+          <article class="feature-card" data-feature="progreso">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6a7 7 0 1 1 2.05 4.95l-1.42 1.42A9 9 0 1 0 13 3zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8z"/></svg>
+            </span>
+            <h3>Seguimiento de progreso</h3>
+            <p>Mira tu nivel de preparación y lo que te falta.</p>
+            <button class="text-link open-feature-preview" data-feature="progreso" type="button">Ver más <span aria-hidden="true">›</span></button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HU-002: El Problema -->
     <section id="problema" class="section section-white">
-      <div class="container narrow centered"><span class="eyebrow">El problema</span><h2>Conocer la teoría no siempre significa estar preparado</h2><p>En aulas, laboratorios y oficinas, los obstáculos y la distribución del entorno pueden cambiar. SismoListo propone pasar de recomendaciones generales a ejercicios y evaluaciones situacionales antes de una emergencia.</p>
-        <aside class="problem-evidence" aria-label="Contexto verificable de Lima y Callao">
-          <h3>Contexto de Lima y Callao</h3>
-          <p>En el simulacro regional de 2025 se utilizó un <strong>escenario hipotético de magnitud 8,8</strong> con epicentro a 60 km al oeste del Callao. Esta magnitud corresponde al ejercicio, <strong>no es una predicción</strong>. La preparación exige identificar previamente rutas y puntos de reunión, según los protocolos institucionales.</p>
-          <p class="source-note">Fuentes: <a href="https://www.gob.pe/institucion/regionlima/noticias/1263804-iii-simulacro-nacional-multipeligro-fortalece-preparacion-y-respuesta-de-poblacion-en-la-region-lima" target="_blank" rel="noopener noreferrer">Gobierno Regional de Lima (2025)</a> e <a href="https://www.gob.pe/institucion/indeci/noticias/1393283-conoce-como-participar-en-el-primer-simulacro-nacional-multipeligro-2026" target="_blank" rel="noopener noreferrer">INDECI (2026)</a>.</p>
-        </aside><a href="#como-funciona" class="text-link">¿Cómo lo resolvemos? <span aria-hidden="true">→</span></a></div>
-    </section>
-    <section id="como-funciona" class="section soft-bg">
-      <div class="container"><div class="section-heading"><span class="eyebrow">Cómo funciona</span><h2>Cuatro pasos para prepararte</h2><p>Un recorrido sencillo basado en las necesidades documentadas en el proyecto.</p></div>
-        <ol class="steps-grid">
-          <li><span class="step-no">01</span><h3>Elige tu espacio</h3><p>Indica si estudias o trabajas y selecciona el ambiente.</p></li>
-          <li><span class="step-no">02</span><h3>Evalúa riesgos y zonas</h3><p>Responde preguntas guiadas y registra obstáculos.</p></li>
-          <li><span class="step-no">03</span><h3>Practica decisiones</h3><p>Resuelve escenarios breves con imprevistos.</p></li>
-          <li><span class="step-no">04</span><h3>Revisa tu progreso</h3><p>Consulta resultados, tareas y actividades guardadas.</p></li>
-        </ol>
-        <div class="step-detail-action"><label for="step-select">Conocer un paso</label><select id="step-select" class="field short-field"><option value="0">1. Elige tu espacio</option><option value="1">2. Evalúa riesgos y zonas seguras</option><option value="2">3. Practica con micro-simulacros</option><option value="3">4. Revisa tu progreso</option></select><button id="step-view" type="button" class="btn btn-secondary">Ver detalle</button></div>
-        <div id="step-detail" class="step-detail" role="region" aria-label="Detalle del paso" hidden>
-          <div><h3 id="step-detail-title">Detalle del paso</h3><p id="step-detail-text"></p><p class="small">Imagen referencial extraída de los mockups TB1, pp. 106 y 113; no es una interacción real de la aplicación móvil.</p></div>
-          <img id="step-detail-image" width="160" height="300" loading="lazy" src="assets/images/screenshots/paso-espacio-tb1.webp" alt="Mockup móvil referencial de SismoListo extraído del informe TB1">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">El problema</span>
+          <h2>Conocemos la teoría, pero no sabemos actuar en nuestro propio espacio</h2>
+          <p>Los simulacros suelen ser rutinarios y las señales no consideran obstáculos temporales, rutas alternas ni el pánico de los primeros segundos.</p>
         </div>
-        <div class="section-next-action"><a href="#experiencia" class="btn btn-primary">Comenzar mi preparación</a></div>
+        <div class="problem-stats-grid">
+          <article class="problem-stat-card">
+            <span class="problem-stat-value">82 %</span>
+            <p>de la población de Lima y Callao vive en alto riesgo sísmico</p>
+          </article>
+          <article class="problem-stat-card">
+            <span class="problem-stat-value">15 %</span>
+            <p>demuestra una preparación práctica y efectiva</p>
+          </article>
+          <article class="problem-stat-card">
+            <span class="problem-stat-value">US$ 28 mil millones</span>
+            <p>en pérdidas estimadas ante un gran sismo en Lima</p>
+          </article>
+        </div>
+        <a href="#como-funciona" class="text-link">¿Cómo lo resolvemos? <svg class="problem-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
       </div>
     </section>
-    <section id="funcionalidades" class="section section-white"><div class="container"><div class="section-heading"><span class="eyebrow">Funcionalidades</span><h2>Lo esencial para tu preparación</h2></div><div class="features-grid">
-      <article class="feature-card"><span class="feature-icon" aria-hidden="true">▤</span><h3>Evaluación del entorno</h3><p>Reconoce riesgos y registra observaciones sobre el espacio.</p><button class="text-link open-panel" data-panel="evaluar" type="button">Ver evaluación →</button></article>
-      <article class="feature-card"><span class="feature-icon" aria-hidden="true">⌖</span><h3>Zonas y rutas</h3><p>Consulta una representación didáctica de zonas y obstáculos.</p><button class="text-link open-panel" data-panel="zonas" type="button">Ver zonas →</button></article>
-      <article class="feature-card"><span class="feature-icon" aria-hidden="true">▶</span><h3>Micro-simulacros</h3><p>Practica decisiones en situaciones hipotéticas y recibe retroalimentación.</p><button class="text-link open-panel" data-panel="practica" type="button">Ver simulacros →</button></article>
-      <article class="feature-card"><span class="feature-icon" aria-hidden="true">✓</span><h3>Progreso personal</h3><p>Revisa tu checklist, historial y preparación de demostración.</p><button class="text-link open-panel" data-panel="progreso" type="button">Ver progreso →</button></article>
-    </div></div></section>
-    <section id="segmentos" class="section soft-bg"><div class="container split-section"><div><span class="eyebrow">¿Para quién es?</span><h2>Tu preparación depende de tu entorno</h2><p>La investigación de SismoListo identificó necesidades en dos segmentos principales.</p></div><div class="audience-cards"><button class="audience-card" type="button" data-role="estudiante"><strong>Estudiantes universitarios</strong><span>Aulas, laboratorios y espacios del campus.</span><span class="text-link">Soy estudiante →</span></button><button class="audience-card" type="button" data-role="oficina"><strong>Trabajadores de oficina</strong><span>Escritorios, mobiliario y zonas de trabajo.</span><span class="text-link">Trabajo en oficina →</span></button></div></div></section>
-    <section id="experiencia" class="section experience-section"><div class="container"><div class="section-heading"><span class="eyebrow">Demostración interactiva</span><h2>Practica en SismoListo</h2><p>Prueba las funciones del proyecto. Los datos permanecen en este navegador; no se envían a una institución ni se validan contra infraestructura real.</p></div>
-      <div class="app-shell"><div class="app-top"><div><span class="app-kicker">ESPACIO DE PRÁCTICA</span><h3 id="app-screen-title">Inicio</h3></div><span class="demo-chip">Datos simulados</span></div>
-      <div class="app-layout"><nav id="app-tabs" class="app-tabs" aria-label="Funciones de la demostración">
-        <button type="button" data-tab="inicio" class="app-tab is-active">Inicio</button><button type="button" data-tab="evaluar" class="app-tab">Evaluar espacio</button><button type="button" data-tab="riesgos" class="app-tab">Riesgos</button><button type="button" data-tab="zonas" class="app-tab">Zonas y rutas</button><button type="button" data-tab="practica" class="app-tab">Micro-simulacro</button><button type="button" data-tab="checklist" class="app-tab">Mi checklist</button><button type="button" data-tab="progreso" class="app-tab">Progreso</button>
-      </nav><section id="app-content" class="app-content" aria-label="Contenido de la demostración" aria-live="polite"></section></div><nav id="mobile-app-nav" class="mobile-app-nav" aria-label="Navegación inferior de la demostración"><button data-tab="inicio" aria-current="page" type="button">Inicio</button><button data-tab="zonas" type="button">Zonas</button><button data-tab="riesgos" type="button">Alertas</button><button data-tab="progreso" type="button">Perfil</button></nav>
+
+    <!-- HU-013: ¿Para quién es? -->
+    <section id="segmentos" class="section section-white">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">¿Para quién es?</span>
+          <h2>Pensado para tu día a día</h2>
+        </div>
+        <div class="audience-grid">
+          <article class="audience-card" data-segment="estudiante">
+            <span class="audience-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4 0-8 2-8 4v2h16v-2c0-2-4-4-8-4z"/></svg>
+            </span>
+            <h3>Estudiantes universitarios</h3>
+            <p class="audience-meta">18 a 25 años · aulas, laboratorios y bibliotecas</p>
+            <p>Cambias de ambiente todo el día y no siempre conoces las zonas seguras.</p>
+            <button type="button" class="btn btn-outline select-segment-btn" data-role="estudiante">Soy estudiante</button>
+          </article>
+          <article class="audience-card" data-segment="oficina">
+            <span class="audience-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4 0-8 2-8 4v2h16v-2c0-2-4-4-8-4z"/></svg>
+            </span>
+            <h3>Trabajadores de oficina</h3>
+            <p class="audience-meta">23 a 50 años · oficinas y pisos elevados</p>
+            <p>Pasas horas en tu puesto, rodeado de estantes, monitores y vidrios.</p>
+            <button type="button" class="btn btn-outline select-segment-btn" data-role="oficina">Trabajo en oficina</button>
+          </article>
+        </div>
+        <div id="segment-feedback" class="segment-feedback" role="status" hidden>
+          <div>
+            <strong id="segment-feedback-title"></strong>
+            <p id="segment-feedback-text" class="small" style="margin:4px 0 0"></p>
+          </div>
+          <a href="#experiencia" class="btn btn-primary btn-mini">Probar experiencia para mi perfil</a>
+        </div>
       </div>
-      <p class="safety-note"><strong>Importante:</strong> los ejemplos de zonas, mapas y rutas son ficticios. Durante un sismo real, sigue los protocolos y las indicaciones oficiales de seguridad de tu institución.</p>
-    </div></section>
-    <section id="simulacros" class="section section-white"><div class="container"><div class="section-heading"><span class="eyebrow">Micro-simulacros</span><h2>Practica antes de que ocurra</h2><p>Escenarios de entrenamiento de hasta 60 segundos para aulas y oficinas.</p><button id="try-demo" type="button" class="btn btn-primary">Probar demo</button></div><div class="scenario-grid">
-      <article class="scenario-card"><span class="scenario-play" aria-hidden="true">▶</span><h3>Salida principal bloqueada</h3><span class="tag">Aula</span><span class="tag warm">60 s</span><p>Elige cómo reaccionar cuando la salida habitual no está disponible.</p><button type="button" class="btn btn-outline scenario-open" data-scenario="blocked">Probar demo</button></article>
-      <article class="scenario-card"><span class="scenario-play" aria-hidden="true">▶</span><h3>Corte de luz durante la clase</h3><span class="tag">Aula</span><span class="tag warm">60 s</span><p>Evalúa alternativas ante una interrupción inesperada.</p><button type="button" class="btn btn-outline scenario-open" data-scenario="lights">Probar demo</button></article>
-      <article class="scenario-card"><span class="scenario-play" aria-hidden="true">▶</span><h3>Objetos cayendo en la oficina</h3><span class="tag">Oficina</span><span class="tag warm">60 s</span><p>Identifica una acción prudente ante objetos potencialmente peligrosos.</p><button type="button" class="btn btn-outline scenario-open" data-scenario="objects">Probar demo</button></article>
-    </div></div></section>
-    <section id="beneficios" class="section section-white"><div class="container benefits-layout"><div><span class="eyebrow">Beneficios</span><h2>Lo que ganas con SismoListo</h2><p>La propuesta diferencia necesidades académicas y laborales sin apartarse del mismo objetivo: reconocer el entorno y practicar decisiones.</p></div><div class="benefit-box"><div class="benefit-controls" role="group" aria-label="Filtrar beneficios"><button type="button" data-benefit="estudiante" class="small-button is-selected">Estudiantes</button><button type="button" data-benefit="oficina" class="small-button">Oficinas</button></div><ul id="benefit-list" class="check-list"><li>Reconocer riesgos al cambiar de aula o laboratorio.</li><li>Identificar zonas señalizadas con rapidez (objetivo didáctico: menos de 10 segundos; no es un tiempo medido).</li><li>Practicar decisiones mediante micro-simulacros breves.</li><li>Consultar avances de preparación.</li></ul></div></div></section>
-    <section id="comparacion" class="section soft-bg"><div class="container"><div class="section-heading"><span class="eyebrow">¿Por qué SismoListo?</span><h2>Comparación de capacidades</h2><p>Comparación descriptiva del enfoque académico, no un estudio experimental de efectividad.</p></div><div class="comparison-table-wrap"><table class="comparison-table"><caption>Comparación con guías informativas tradicionales</caption><thead><tr><th>Capacidad</th><th>SismoListo (demo)</th><th>Guías tradicionales</th></tr></thead><tbody><tr><th>Evaluar el espacio propio</th><td>Evaluación interactiva simulada</td><td>Lectura de recomendaciones generales</td></tr><tr><th>Practicar micro-simulacros</th><td>Escenarios interactivos con feedback</td><td>Indicaciones para practicar</td></tr><tr><th>Registrar riesgos situacionales</th><td>Registro local de ejemplo</td><td>Información de referencia</td></tr></tbody></table></div><div class="comparison-cards" aria-label="Comparación en tarjetas"><article><h3>Evaluar el espacio propio</h3><p><strong>SismoListo:</strong> evaluación interactiva simulada.</p><p><strong>Guías tradicionales:</strong> lectura de recomendaciones generales.</p></article><article><h3>Practicar micro-simulacros</h3><p><strong>SismoListo:</strong> escenarios interactivos con feedback.</p><p><strong>Guías tradicionales:</strong> indicaciones para practicar.</p></article><article><h3>Registrar riesgos situacionales</h3><p><strong>SismoListo:</strong> registro local de ejemplo.</p><p><strong>Guías tradicionales:</strong> información de referencia.</p></article></div></div></section>
-    <section id="testimonios" class="section section-white"><div class="container narrow"><div class="section-heading"><span class="eyebrow">Testimonios · simulación</span><h2>Experiencias ilustrativas</h2><p>Los siguientes personajes son ficticios y muestran cómo se presentaría la sección de testimonios de HU-009; no son opiniones recogidas de usuarios reales.</p></div><div class="testimonial-card"><p id="testimonial-quote" class="testimonial-quote" aria-live="polite"></p><p><strong id="testimonial-name"></strong> · <span id="testimonial-role"></span> <span class="pill">Personaje ficticio</span></p><div class="form-actions"><button id="testimonial-prev" type="button" class="btn btn-secondary">← Anterior</button><span id="testimonial-counter" role="status"></span><button id="testimonial-next" type="button" class="btn btn-secondary">Siguiente →</button></div></div></div></section>
-    <section id="recursos" class="section section-white"><div class="container"><div class="section-heading"><span class="eyebrow">Recursos preventivos</span><h2>Consulta temas de preparación</h2><p>Contenidos breves de apoyo a las funciones de SismoListo.</p></div><label class="filter-label" for="resource-filter">Filtrar por tema</label><select id="resource-filter" class="field short-field"><option value="all">Todos los temas</option><option value="zonas">#ZonaSegura</option><option value="mochila">#MochilaEmergencia</option><option value="riesgos">#RiesgoFisico</option></select><div class="resource-grid" id="resource-list">
-      <article id="recurso-zonas" class="resource-card" data-topic="zonas"><span class="tag">#ZonaSegura</span><h3>Reconocer zonas señalizadas</h3><p>Revisa la señalización institucional del espacio y consulta al personal responsable cuando tengas dudas.</p><button class="text-link share-resource" data-resource="Reconocer zonas señalizadas" type="button">Compartir recurso →</button></article>
-      <article id="recurso-mochila" class="resource-card" data-topic="mochila"><span class="tag">#MochilaEmergencia</span><h3>Revisar la mochila de emergencia</h3><p>Incluye la verificación de suministros de preparación dentro de tu checklist personal.</p><button class="text-link share-resource" data-resource="Revisar la mochila de emergencia" type="button">Compartir recurso →</button></article>
-      <article id="recurso-riesgos" class="resource-card" data-topic="riesgos"><span class="tag">#RiesgoFisico</span><h3>Observar obstáculos en el entorno</h3><p>Identifica objetos que podrían caer y rutas obstruidas para reportarlos por los canales institucionales.</p><button class="text-link share-resource" data-resource="Observar obstáculos en el entorno" type="button">Compartir recurso →</button></article>
-    </div><p id="resource-empty" class="empty-state" hidden>No se encontraron resultados para este filtro.</p>
-    <div id="descargar" class="download-card"><div><h3>Descargar la app (simulación)</h3><p>Demuestra el recorrido de HU-030. Las tiendas no tienen una aplicación SismoListo publicada; el QR dirige a esta web de demostración.</p></div><button id="download-open" type="button" class="btn btn-secondary">Descargar la app</button></div></div></section>
-    <section id="preguntas" class="section soft-bg"><div class="container narrow"><div class="section-heading"><span class="eyebrow">Preguntas frecuentes</span><h2>Resolvemos tus dudas</h2></div><div class="faq-list"><details name="faq-sismolisto" open><summary>¿SismoListo reemplaza los simulacros institucionales?</summary><p>No. Es una propuesta académica de apoyo a la preparación previa y al aprendizaje situacional.</p></details><details name="faq-sismolisto"><summary>¿Las rutas del mapa sirven durante una emergencia real?</summary><p>No. El mapa es una simulación educativa. Debes consultar los planos oficiales y las indicaciones de tu institución.</p></details><details name="faq-sismolisto"><summary>¿Se guardan mis datos?</summary><p>Esta demostración guarda información de prácticas exclusivamente en el almacenamiento de este navegador. No hay cuentas ni sincronización con servidor. El estado «sincronizado» que puede mostrarse representa únicamente una simulación local.</p></details></div></div></section>
-    <section id="contacto" class="section section-white"><div class="container split-section"><div><span class="eyebrow">Contacto</span><h2>¿Tienes una consulta sobre SismoListo?</h2><p>Completa el formulario para <strong>simular el envío</strong> de una consulta. El resultado se mostrará en pantalla y se guardará solo en este navegador. Ningún mensaje llegará a una persona real.</p><div class="contact-channels"><h3>Otros canales (demostración)</h3><p>El equipo no ha proporcionado direcciones o perfiles oficiales verificados. Estos accesos ejemplifican los canales previstos por HU-010.</p><a href="mailto:equipo@sismolisto.example" target="_blank" rel="noopener noreferrer">Correo de ejemplo: equipo@sismolisto.example</a><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram (plataforma, sin perfil oficial)</a><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn (plataforma, sin perfil oficial)</a></div><button type="button" class="text-link" id="share-site">Compartir SismoListo →</button></div><form id="contact-form" class="contact-form"><label for="contact-name">Nombre</label><input id="contact-name" name="name" required maxlength="80" autocomplete="name"><label for="contact-email">Correo</label><input id="contact-email" name="email" type="email" required maxlength="120" autocomplete="email"><label for="contact-message">Consulta</label><textarea id="contact-message" name="message" rows="4" maxlength="600" required></textarea><button type="submit" class="btn btn-primary">Enviar</button><p class="form-note">Simulación académica: el envío y la promesa de respuesta no son reales.</p><p id="contact-feedback" role="status" aria-live="polite"></p></form></div></section>
+    </section>
+
+    <!-- HU-007 & HU-023: Micro-simulacros -->
+    <section id="simulacros" class="section soft-bg">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Micro-simulacros</span>
+          <h2>Practica antes de que ocurra</h2>
+          <p>Escenarios de 60 segundos con imprevistos reales de aulas y oficinas.</p>
+        </div>
+        <div class="scenario-grid">
+          <article class="scenario-card scenario-demo-trigger" data-scenario="blocked" tabindex="0" role="button" aria-label="Probar escenario Salida principal bloqueada">
+            <span class="scenario-play" aria-hidden="true">▶</span>
+            <h3>Salida principal bloqueada</h3>
+            <div class="scenario-tags"><span class="tag">Aula</span><span class="tag warm">60 s</span></div>
+            <p>Elige qué hacer antes de que termine el tiempo y recibe retroalimentación.</p>
+          </article>
+          <article class="scenario-card scenario-demo-trigger" data-scenario="lights" tabindex="0" role="button" aria-label="Probar escenario Corte de luz durante la clase">
+            <span class="scenario-play" aria-hidden="true">▶</span>
+            <h3>Corte de luz durante la clase</h3>
+            <div class="scenario-tags"><span class="tag">Aula</span><span class="tag warm">60 s</span></div>
+            <p>Elige qué hacer antes de que termine el tiempo y recibe retroalimentación.</p>
+          </article>
+          <article class="scenario-card scenario-demo-trigger" data-scenario="objects" tabindex="0" role="button" aria-label="Probar escenario Objetos cayendo en la oficina">
+            <span class="scenario-play" aria-hidden="true">▶</span>
+            <h3>Objetos cayendo en la oficina</h3>
+            <div class="scenario-tags"><span class="tag">Oficina</span><span class="tag warm">60 s</span></div>
+            <p>Elige qué hacer antes de que termine el tiempo y recibe retroalimentación.</p>
+          </article>
+        </div>
+        <button id="try-demo" type="button" class="btn btn-primary">▶ Probar demo</button>
+      </div>
+    </section>
+
+    <!-- HU-031 a HU-050: Experiencia Core Móvil interactiva -->
+    <section id="experiencia" class="section experience-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Experiencia interactiva · App SismoListo</span>
+          <h2>Practica el recorrido completo (HU-031 a HU-050)</h2>
+          <p>Simulación académica interactiva en navegador basada en los mockups móviles de SismoListo. Los mapas, rutas y porcentajes son educativos y no sustituyen protocolos oficiales.</p>
+        </div>
+
+        <div class="experience-workspace">
+          <aside class="experience-sidebar" aria-label="Navegación rápida de módulos core">
+            <div>
+              <span class="demo-chip">Simulación académica local</span>
+            </div>
+            <h3>Módulos funcionales core</h3>
+            <p>Selecciona cualquier módulo o interactúa directamente dentro de la pantalla móvil:</p>
+            <nav id="app-tabs" class="app-tabs" aria-label="Funciones de la demostración">
+              <button type="button" data-tab="inicio" class="app-tab is-active"><span>Inicio y accesos</span><span class="app-tab-hu">HU-044, 048</span></button>
+              <button type="button" data-tab="evaluar" class="app-tab"><span>Evaluar espacio (5 pasos)</span><span class="app-tab-hu">HU-031, 042</span></button>
+              <button type="button" data-tab="riesgos" class="app-tab"><span>Reportar riesgo</span><span class="app-tab-hu">HU-032, 046</span></button>
+              <button type="button" data-tab="zonas" class="app-tab"><span>Zonas, mapa y rutas</span><span class="app-tab-hu">HU-033, 034, 045</span></button>
+              <button type="button" data-tab="practica" class="app-tab"><span>Micro-simulacro (60 s)</span><span class="app-tab-hu">HU-035 a 037</span></button>
+              <button type="button" data-tab="alertas" class="app-tab"><span>Alertas del espacio</span><span class="app-tab-hu">HU-044</span></button>
+              <button type="button" data-tab="perfil" class="app-tab"><span>Perfil, checklist e historial</span><span class="app-tab-hu">HU-038 a 050</span></button>
+            </nav>
+            <p id="sync-status" class="small muted" role="status"></p>
+          </aside>
+
+          <div class="mobile-stage">
+            <div class="app-shell" aria-label="Simulador móvil de SismoListo">
+              <div class="mobile-statusbar" aria-hidden="true">
+                <span>9:41</span>
+                <span id="mobile-net-badge">5G 100%</span>
+              </div>
+
+              <section id="app-content" class="app-content" aria-label="Pantalla activa de SismoListo" aria-live="polite"></section>
+
+              <button id="mobile-fab-sim" class="m-fab" type="button" data-action="goto-practica" hidden>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                <span>Iniciar micro-simulacro</span>
+              </button>
+
+              <nav id="mobile-app-nav" class="mobile-app-nav" aria-label="Barra de navegación móvil">
+                <button data-tab="inicio" aria-current="page" type="button">
+                  <span class="nav-pill-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span>
+                  <span>Inicio</span>
+                </button>
+                <button data-tab="zonas" type="button">
+                  <span class="nav-pill-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg></span>
+                  <span>Zonas</span>
+                </button>
+                <button data-tab="alertas" type="button">
+                  <span class="nav-pill-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></span>
+                  <span>Alertas</span>
+                </button>
+                <button data-tab="perfil" type="button">
+                  <span class="nav-pill-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4 0-8 2-8 4v2h16v-2c0-2-4-4-8-4z"/></svg></span>
+                  <span>Perfil</span>
+                </button>
+              </nav>
+            </div>
+          </div>
+        </div>
+
+        <p class="safety-note"><strong>Aviso académico:</strong> los mapas, zonas seguras, rutas alternas y porcentajes son representaciones educativas ficticias. En un sismo real, sigue las indicaciones oficiales de INDECI y las brigadas de tu institución.</p>
+      </div>
+    </section>
+
+    <!-- HU-008: Beneficios -->
+    <section id="beneficios" class="section section-white">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Beneficios</span>
+          <h2>Lo que ganas con SismoListo</h2>
+        </div>
+        <div class="filter-chips" role="group" aria-label="Filtrar beneficios por perfil">
+          <button type="button" data-benefit="all" class="chip-btn is-selected">Todos</button>
+          <button type="button" data-benefit="estudiante" class="chip-btn">Estudiantes</button>
+          <button type="button" data-benefit="oficina" class="chip-btn">Oficinas</button>
+        </div>
+        <div class="benefits-grid" id="benefits-grid">
+          <article class="benefit-card" data-segment="estudiante">
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <span class="tag">Estudiantes</span>
+            <h3>Reconoce zonas seguras en menos de 10 segundos</h3>
+            <p>Aunque cambies de aula o laboratorio.</p>
+          </article>
+          <article class="benefit-card" data-segment="estudiante">
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <span class="tag">Estudiantes</span>
+            <h3>Practica sin interrumpir tus clases</h3>
+            <p>Micro-simulacros de 60 segundos.</p>
+          </article>
+          <article class="benefit-card" data-segment="oficina">
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <span class="tag warm">Oficinas</span>
+            <h3>Acondiciona tu puesto de trabajo</h3>
+            <p>Detecta objetos que pueden caer sobre ti.</p>
+          </article>
+          <article class="benefit-card" data-segment="oficina">
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <span class="tag warm">Oficinas</span>
+            <h3>Conoce la evacuación de tu piso</h3>
+            <p>Rutas y puntos de reunión de tu edificio.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HU-014: ¿Por qué SismoListo? -->
+    <section id="comparacion" class="section soft-bg">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">¿Por qué SismoListo?</span>
+          <h2>Más que información: práctica real</h2>
+          <p>Comparación con guías informativas tradicionales.</p>
+        </div>
+        <div class="comparison-table-wrap">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Característica</th>
+                <th class="col-brand">SismoListo</th>
+                <th>Guías informativas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Práctica situacional en tu propio espacio</td>
+                <td class="comp-yes">✓ Sí</td>
+                <td class="comp-no">✕ No</td>
+              </tr>
+              <tr>
+                <td>Micro-simulacros de 60 segundos</td>
+                <td class="comp-yes">✓ Sí</td>
+                <td class="comp-no">✕ No</td>
+              </tr>
+              <tr>
+                <td>Evaluación guiada de riesgos</td>
+                <td class="comp-yes">✓ Sí</td>
+                <td class="comp-no">✕ No</td>
+              </tr>
+              <tr>
+                <td>Rutas alternas según riesgos reportados</td>
+                <td class="comp-yes">✓ Sí</td>
+                <td class="comp-no">✕ No</td>
+              </tr>
+              <tr>
+                <td>Información general de prevención</td>
+                <td class="comp-yes">✓ Sí</td>
+                <td class="comp-yes">✓ Sí</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="comparison-cards" aria-label="Comparación en tarjetas para móvil">
+          <article><h3>Práctica situacional en tu propio espacio</h3><p><span class="comp-yes">SismoListo: ✓ Sí</span> · <span class="comp-no">Guías: ✕ No</span></p></article>
+          <article><h3>Micro-simulacros de 60 segundos</h3><p><span class="comp-yes">SismoListo: ✓ Sí</span> · <span class="comp-no">Guías: ✕ No</span></p></article>
+          <article><h3>Evaluación guiada de riesgos</h3><p><span class="comp-yes">SismoListo: ✓ Sí</span> · <span class="comp-no">Guías: ✕ No</span></p></article>
+          <article><h3>Rutas alternas según riesgos reportados</h3><p><span class="comp-yes">SismoListo: ✓ Sí</span> · <span class="comp-no">Guías: ✕ No</span></p></article>
+          <article><h3>Información general de prevención</h3><p><span class="comp-yes">SismoListo: ✓ Sí</span> · <span class="comp-yes">Guías: ✓ Sí</span></p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HU-009: Testimonios -->
+    <section id="testimonios" class="section section-white">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Testimonios</span>
+          <h2>Lo que dicen quienes ya se preparan</h2>
+          <p>Experiencias ilustrativas basadas en los perfiles objetivo de SismoListo (ejemplos demostrativos).</p>
+        </div>
+        <div class="testimonials-carousel">
+          <button id="testimonial-prev" class="carousel-arrow" type="button" aria-label="Testimonios anteriores">‹</button>
+          <div id="testimonials-track" class="testimonials-track" aria-live="polite"></div>
+          <button id="testimonial-next" class="carousel-arrow" type="button" aria-label="Siguientes testimonios">›</button>
+        </div>
+        <div id="testimonials-dots" class="carousel-dots" role="tablist" aria-label="Páginas de testimonios"></div>
+      </div>
+    </section>
+
+    <!-- HU-011, HU-012, HU-026, HU-030: Recursos preventivos, Material complementario y Descarga -->
+    <section id="recursos" class="section soft-bg">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Recursos</span>
+          <h2>Recursos preventivos breves</h2>
+          <p>Lecturas de menos de 2 minutos para reforzar lo básico.</p>
+        </div>
+
+        <div class="filter-chips" role="group" aria-label="Filtrar recursos por tema">
+          <button type="button" data-resource-topic="all" class="chip-btn is-selected">Todos</button>
+          <button type="button" data-resource-topic="zonas" class="chip-btn">#ZonaSegura</button>
+          <button type="button" data-resource-topic="mochila" class="chip-btn">#MochilaEmergencia</button>
+          <button type="button" data-resource-topic="ruta" class="chip-btn">#RutaObstruida</button>
+        </div>
+
+        <div class="resource-grid" id="resource-list">
+          <article id="recurso-aula" class="resource-card" data-topic="zonas">
+            <div class="resource-thumb" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 21h6v-1.5H9V21zm3-19a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z"/></svg>
+            </div>
+            <div class="resource-body">
+              <span class="tag">#ZonaSegura</span>
+              <h3>Qué hacer durante un sismo en el aula</h3>
+              <div class="resource-footer">
+                <span>Lectura de 2 min</span>
+                <button class="share-icon-btn share-resource" data-resource="Qué hacer durante un sismo en el aula" type="button" aria-label="Compartir Qué hacer durante un sismo en el aula">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article id="recurso-mochila" class="resource-card" data-topic="mochila">
+            <div class="resource-thumb" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 21h6v-1.5H9V21zm3-19a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z"/></svg>
+            </div>
+            <div class="resource-body">
+              <span class="tag">#MochilaEmergencia</span>
+              <h3>Arma tu mochila de emergencia</h3>
+              <div class="resource-footer">
+                <span>Lectura de 2 min</span>
+                <button class="share-icon-btn share-resource" data-resource="Arma tu mochila de emergencia" type="button" aria-label="Compartir Arma tu mochila de emergencia">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article id="recurso-zona-interna" class="resource-card" data-topic="zonas">
+            <div class="resource-thumb" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 21h6v-1.5H9V21zm3-19a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z"/></svg>
+            </div>
+            <div class="resource-body">
+              <span class="tag">#ZonaSegura</span>
+              <h3>Cómo ubicar tu zona segura interna</h3>
+              <div class="resource-footer">
+                <span>Lectura de 1 min</span>
+                <button class="share-icon-btn share-resource" data-resource="Cómo ubicar tu zona segura interna" type="button" aria-label="Compartir Cómo ubicar tu zona segura interna">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article id="recurso-rutas" class="resource-card" data-topic="ruta">
+            <div class="resource-thumb" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 21h6v-1.5H9V21zm3-19a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z"/></svg>
+            </div>
+            <div class="resource-body">
+              <span class="tag">#RutaObstruida</span>
+              <h3>Rutas obstruidas: qué hacer</h3>
+              <div class="resource-footer">
+                <span>Lectura de 2 min</span>
+                <button class="share-icon-btn share-resource" data-resource="Rutas obstruidas: qué hacer" type="button" aria-label="Compartir Rutas obstruidas: qué hacer">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- HU-012: Material complementario -->
+        <div id="material-complementario" class="complementary-block">
+          <div class="section-heading">
+            <span class="eyebrow">Material complementario</span>
+            <h2>Guías ampliadas y fuentes oficiales</h2>
+            <p>Profundiza en prevención y respuesta ante sismos.</p>
+          </div>
+          <div class="complementary-list">
+            <div class="complementary-row">
+              <div class="complementary-info">
+                <span class="complementary-icon" aria-hidden="true">💡</span>
+                <div>
+                  <h3>Guía de preparación ante sismos</h3>
+                  <p>PDF · Material didáctico de SismoListo</p>
+                </div>
+              </div>
+              <button type="button" class="btn btn-outline btn-mini download-guide-btn" data-guide="guia-preparacion-sismos">⬇ Descargar</button>
+            </div>
+            <div class="complementary-row">
+              <div class="complementary-info">
+                <span class="complementary-icon" aria-hidden="true">🔗</span>
+                <div>
+                  <h3>Familia Preparada – INDECI</h3>
+                  <p>Fuente oficial · enlace externo</p>
+                </div>
+              </div>
+              <a class="text-link" href="https://www.gob.pe/66386-prepararse-ante-una-emergencia-o-desastre-con-la-aplicacion-familia-preparada-de-indeci" target="_blank" rel="noopener noreferrer">↗ Abrir enlace</a>
+            </div>
+            <div class="complementary-row">
+              <div class="complementary-info">
+                <span class="complementary-icon" aria-hidden="true">💡</span>
+                <div>
+                  <h3>Plan de evacuación para aulas</h3>
+                  <p>PDF · Material didáctico de SismoListo</p>
+                </div>
+              </div>
+              <button type="button" class="btn btn-outline btn-mini download-guide-btn" data-guide="plan-evacuacion-aulas">⬇ Descargar</button>
+            </div>
+            <div class="complementary-row">
+              <div class="complementary-info">
+                <span class="complementary-icon" aria-hidden="true">🔗</span>
+                <div>
+                  <h3>Recomendaciones de prevención – INDECI</h3>
+                  <p>Fuente oficial · enlace externo</p>
+                </div>
+              </div>
+              <a class="text-link" href="https://www.gob.pe/indeci" target="_blank" rel="noopener noreferrer">↗ Abrir enlace</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- HU-030: Descarga la app -->
+        <div id="descargar" class="download-banner">
+          <div>
+            <span class="eyebrow">Descarga la app</span>
+            <h2>Continúa tu preparación en tu celular</h2>
+            <p>Evalúa tu espacio, consulta tus rutas y practica con micro-simulacros desde Android o iOS.</p>
+          </div>
+          <button id="download-open" type="button" class="btn btn-primary">⬇ Descargar la app</button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- HU-010 & HU-021: Contacto -->
+    <section id="contacto" class="section soft-bg">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Contacto</span>
+          <h2>¿Tienes una consulta?</h2>
+          <p>Escríbenos y el equipo de SismoListo te responderá.</p>
+        </div>
+        <div class="contact-layout">
+          <form id="contact-form" class="contact-form-card contact-form" novalidate>
+            <div class="field-group">
+              <label for="contact-name">Nombre</label>
+              <input id="contact-name" name="name" required maxlength="80" placeholder="Tu nombre" autocomplete="name">
+            </div>
+            <div class="field-group">
+              <label for="contact-email">Correo</label>
+              <input id="contact-email" name="email" type="email" required maxlength="120" placeholder="tucorreo@ejemplo.com" autocomplete="email">
+            </div>
+            <div class="field-group">
+              <label for="contact-message">Mensaje</label>
+              <textarea id="contact-message" name="message" rows="4" maxlength="600" placeholder="Escribe tu mensaje" required></textarea>
+            </div>
+            <div>
+              <button type="submit" class="btn btn-primary">Enviar</button>
+            </div>
+            <p id="contact-feedback" role="status" aria-live="polite" class="small"></p>
+          </form>
+
+          <aside class="contact-channels-card" aria-label="Otros canales de contacto">
+            <h3>Otros canales</h3>
+            <a class="contact-email-link" href="mailto:contacto@sismolisto.pe" target="_blank" rel="noopener noreferrer">
+              ✉ contacto@sismolisto.pe
+            </a>
+            <p class="contact-social-label">Redes sociales</p>
+            <a class="social-pill-link" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">🔗 Facebook</a>
+            <a class="social-pill-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">🔗 Instagram</a>
+            <a class="social-pill-link" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">🔗 LinkedIn</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <!-- HU-024: Preguntas frecuentes -->
+    <section id="preguntas" class="section section-white">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Preguntas frecuentes</span>
+          <h2>Resolvemos tus dudas</h2>
+        </div>
+        <div class="faq-list">
+          <details name="faq-sismolisto">
+            <summary>¿SismoListo reemplaza los simulacros oficiales?</summary>
+            <p>No. SismoListo complementa los simulacros institucionales con entrenamiento situacional breve en tu aula u oficina para reducir la incertidumbre en los primeros segundos.</p>
+          </details>
+          <details name="faq-sismolisto">
+            <summary>¿Cuánto tiempo toma usarlo?</summary>
+            <p>Evaluar un espacio toma alrededor de 2 minutos y cada micro-simulacro interactivo dura máximo 60 segundos.</p>
+          </details>
+          <details name="faq-sismolisto">
+            <summary>¿Tiene costo?</summary>
+            <p>La versión académica y el acceso para estudiantes son gratuitos. Los centros educativos y empresas pueden integrarla con sus áreas de Seguridad y Salud en el Trabajo (SST).</p>
+          </details>
+          <details name="faq-sismolisto">
+            <summary>¿Funciona sin internet?</summary>
+            <p>Sí. En esta demostración web tu avance se guarda localmente en el navegador y simula la sincronización al recuperar la conexión.</p>
+          </details>
+          <details name="faq-sismolisto">
+            <summary>¿Qué datos guardan sobre mí?</summary>
+            <p>Solo los datos que registras para la demostración (perfil, espacio habitual, evaluaciones, riesgos y checklist) y se almacenan localmente en tu dispositivo sin enviarse a servidores externos.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
   </main>
-  <footer class="site-footer"><div class="container footer-flex"><div><a class="brand footer-brand" href="#inicio" aria-label="SismoListo, volver al inicio"><span class="brand-symbol" aria-hidden="true"></span><span class="brand-name" aria-hidden="true">SismoListo</span></a><p>Proyecto académico · UPC · IHC y Tecnologías Móviles 2026-2.</p><p>© 2026 SismoListo. Derechos reservados para esta demostración académica.</p></div><div class="footer-links"><a href="#inicio">Volver al inicio</a><a href="#recursos">Recursos</a><a href="#contacto">Contacto</a><a href="#testimonios">Testimonios</a><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Red social de ejemplo</a><a href="mailto:equipo@sismolisto.example">Correo de ejemplo</a><button id="privacy-open" class="footer-button" type="button">Política de privacidad (demo)</button></div></div></footer>
-  <button id="back-to-top" type="button" aria-label="Volver arriba" hidden>↑ <span>Volver arriba</span></button>
-  <dialog id="share-dialog" class="confirm-dialog share-dialog" aria-labelledby="share-title">
-    <h2 id="share-title">Compartir SismoListo</h2><p id="share-description">Selecciona un canal para compartir este enlace.</p>
-    <div class="share-links"><a id="share-whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a><a id="share-facebook" target="_blank" rel="noopener noreferrer">Facebook</a><a id="share-linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
-    <p class="form-note" id="share-link-preview"></p>
-    <div class="form-actions"><button id="share-copy" type="button" class="btn btn-primary">Copiar enlace</button><button id="share-cancel" type="button" class="btn btn-secondary">Cancelar</button></div>
-    <p id="share-feedback" role="status" aria-live="polite"></p>
-  </dialog>
-  <dialog id="download-dialog" class="confirm-dialog" aria-labelledby="download-title">
-    <h2 id="download-title">Descargar SismoListo · demostración</h2>
-    <p>Este paso simula la descarga descrita en HU-030. <strong>No existe una app publicada</strong> en Google Play o App Store.</p>
-    <div class="download-mobile-options" role="group" aria-label="Tiendas simuladas">
-      <button type="button" class="btn btn-secondary" data-demo-store="Google Play">Google Play · demo</button>
-      <button type="button" class="btn btn-secondary" data-demo-store="App Store">App Store · demo</button>
+
+  <!-- HU-020: Footer oscuro de 4 columnas -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand" href="#inicio" aria-label="SismoListo, volver al inicio">
+            <span class="brand-symbol" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+              </svg>
+            </span>
+            <span class="brand-name">SismoListo</span>
+          </a>
+          <p class="footer-tagline">Preparación sísmica situacional para aulas y oficinas.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Secciones</h3>
+          <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#como-funciona">Cómo funciona</a></li>
+            <li><a href="#simulacros">Simuladores</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Ayuda</h3>
+          <ul>
+            <li><a href="#contacto">Contacto</a></li>
+            <li><a href="#preguntas">Preguntas frecuentes</a></li>
+            <li><button id="privacy-open" class="footer-button" type="button">Política de privacidad</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Síguenos</h3>
+          <ul>
+            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 SismoListo. Todos los derechos reservados.</p>
+      </div>
     </div>
-    <div class="download-desktop-qr"><img src="assets/images/illustrations/qr-sismolisto-demo.png" width="160" height="160" alt="Código QR de demostración que abre el Landing Page, no una tienda de aplicaciones"><p>Escanea con tu celular: abre el Landing Page, <strong>no descarga una aplicación</strong>.</p></div>
-    <p id="download-feedback" role="status" aria-live="polite"></p>
-    <button type="button" id="download-close" class="btn btn-primary">Cerrar</button>
+  </footer>
+
+  <!-- HU-022: Botón flotante Volver arriba -->
+  <button id="back-to-top" type="button" aria-label="Volver arriba" hidden>↑ <span>Volver arriba</span></button>
+
+  <!-- HU-015 & HU-026: Modal Compartir -->
+  <dialog id="share-dialog" class="confirm-dialog" aria-labelledby="share-title">
+    <button type="button" class="modal-close-x" id="share-close-x" aria-label="Cerrar">✕</button>
+    <h2 id="share-title">Compartir SismoListo</h2>
+    <p id="share-description" class="muted">Ayuda a que más personas se preparen ante sismos.</p>
+    <div class="share-channels-grid">
+      <a id="share-whatsapp" class="share-channel-card" target="_blank" rel="noopener noreferrer">
+        <span class="share-channel-icon" aria-hidden="true">💬</span>
+        <span>WhatsApp</span>
+      </a>
+      <a id="share-facebook" class="share-channel-card" target="_blank" rel="noopener noreferrer">
+        <span class="share-channel-icon" aria-hidden="true">↗</span>
+        <span>Facebook</span>
+      </a>
+      <a id="share-linkedin" class="share-channel-card" target="_blank" rel="noopener noreferrer">
+        <span class="share-channel-icon" aria-hidden="true">in</span>
+        <span>LinkedIn</span>
+      </a>
+      <a id="share-email" class="share-channel-card" target="_blank" rel="noopener noreferrer">
+        <span class="share-channel-icon" aria-hidden="true">✉</span>
+        <span>Correo</span>
+      </a>
+    </div>
+    <div class="share-copy-bar">
+      <span class="share-copy-url" id="share-link-preview"></span>
+      <button id="share-copy" type="button" class="btn btn-primary btn-mini">Copiar enlace</button>
+    </div>
+    <p id="share-feedback" role="status" aria-live="polite" class="small" style="margin:10px 0 0;color:var(--green);font-weight:600;"></p>
+    <div class="form-actions" style="justify-content:flex-end;">
+      <button id="share-cancel" type="button" class="btn btn-ghost btn-mini">Cancelar</button>
+    </div>
   </dialog>
-  <dialog id="account-dialog" class="confirm-dialog account-dialog" aria-labelledby="account-title"><h2 id="account-title">Crear cuenta de demostración</h2><p class="form-note">Solo para probar HU-005 y HU-006 en este navegador. Usa datos y contraseñas ficticios: no es una cuenta real ni un sistema seguro de autenticación.</p><div class="account-tab-list" role="group" aria-label="Acceso de demostración"><button id="account-register-tab" type="button" aria-pressed="true" class="btn btn-secondary">Crear cuenta</button><button id="account-login-tab" type="button" aria-pressed="false" class="btn btn-secondary">Iniciar sesión</button></div>
-    <form id="register-form" class="form-grid" novalidate><div class="field-group"><label for="register-name">Nombre de ejemplo</label><input id="register-name" class="field" name="name" required maxlength="80" autocomplete="off"></div><div class="field-group"><label for="register-email">Correo de ejemplo</label><input id="register-email" class="field" type="email" name="email" required maxlength="120" autocomplete="off"></div><div class="field-group"><label for="register-password">Contraseña ficticia (mínimo 8 caracteres)</label><input id="register-password" class="field" type="password" name="password" required minlength="8" autocomplete="new-password"></div><div class="field-group"><label for="register-role">Tipo de usuario</label><select id="register-role" class="field" name="role"><option value="estudiante">Estudiante</option><option value="oficina">Trabajador de oficina</option></select></div><div class="field-group full"><label class="checkbox-row"><input type="checkbox" name="privacy" id="register-privacy-check" required> Acepto la política de privacidad de esta simulación.</label><button type="button" id="register-policy" class="text-link">Leer política de privacidad</button></div><p class="field-group full" id="register-feedback" role="alert" aria-live="assertive"></p><div class="field-group full"><button class="btn btn-primary" type="submit">Crear cuenta</button></div></form>
-    <form id="login-form" class="form-grid" novalidate hidden><div class="field-group"><label for="login-email">Correo de demostración</label><input id="login-email" class="field" type="email" name="email" required autocomplete="off"></div><div class="field-group"><label for="login-password">Contraseña ficticia</label><input id="login-password" class="field" type="password" name="password" required autocomplete="off"></div><p class="field-group full" id="login-feedback" role="alert" aria-live="assertive"></p><button id="forgot-demo" type="button" class="text-link">¿Olvidaste tu contraseña?</button><div class="field-group full"><button class="btn btn-primary" type="submit">Iniciar sesión</button></div></form>
-    <button id="account-close" type="button" class="btn btn-secondary">Cerrar</button></dialog>
-  <dialog id="privacy-dialog" class="privacy-dialog" aria-labelledby="privacy-title"><h2 id="privacy-title">Privacidad de esta demostración</h2><p>Los datos ingresados en los ejercicios se guardan en el almacenamiento local de este navegador. No se transmiten a servidores, no existe autenticación real y no hay integración con autoridades o instituciones. La recuperación de conexión se representa mediante una simulación local, sin sincronización remota.</p><p>Al borrar los datos del navegador puede perderse el progreso. Esta explicación corresponde solamente a la demostración académica y no sustituye la política legal de un producto publicado.</p><button class="btn btn-primary" id="privacy-close" type="button">Cerrar</button></dialog>
-  <dialog id="leave-eval-dialog" class="confirm-dialog" aria-labelledby="leave-eval-title"><h2 id="leave-eval-title">¿Deseas guardar antes de salir?</h2><p>Puedes guardar esta evaluación pendiente, continuarla o descartarla. Los datos permanecen en este navegador.</p><div class="form-actions"><button type="button" id="leave-eval-cancel" class="btn btn-secondary">Continuar evaluación</button><button type="button" id="leave-eval-save" class="btn btn-primary">Guardar y salir</button><button type="button" id="leave-eval-discard" class="btn btn-secondary">Salir sin guardar</button></div></dialog>
-  <dialog id="map-detail-dialog" class="detail-sheet" aria-labelledby="map-detail-title"><h2 id="map-detail-title">Detalle del elemento en el mapa</h2><p id="map-detail-text"></p><button type="button" id="map-detail-close" class="btn btn-primary">Cerrar</button></dialog>
-  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-description"><h2 id="confirm-title">Confirmar acción</h2><p id="confirm-description"></p><div class="form-actions"><button type="button" id="confirm-cancel" class="btn btn-secondary">Cancelar</button><button type="button" id="confirm-execute" class="btn btn-danger">Eliminar</button></div></dialog>
-  <dialog id="session-pending-dialog" class="confirm-dialog" aria-labelledby="session-pending-title"><h2 id="session-pending-title">Quedan pasos pendientes</h2><p>Para completar tu preparación demostrativa faltan estas actividades:</p><ul id="session-pending-list"></ul><div class="form-actions"><button type="button" id="session-pending-continue" class="btn btn-primary">Completar pasos</button><button type="button" id="session-pending-finish" class="btn btn-secondary">Finalizar de todos modos</button><button type="button" id="session-pending-close" class="btn btn-secondary">Cancelar</button></div></dialog>
+
+  <!-- HU-004: Modal Vista previa pantalla móvil -->
+  <dialog id="preview-dialog" class="preview-dialog" aria-labelledby="preview-title">
+    <button type="button" class="modal-close-x" id="preview-close" aria-label="Cerrar vista previa">✕</button>
+    <div class="preview-modal-grid">
+      <div id="preview-phone-mockup" class="hero-phone" style="width:215px;padding:14px 12px;border-width:7px;"></div>
+      <div>
+        <span class="feature-icon" id="preview-icon" aria-hidden="true">⌖</span>
+        <h2 id="preview-title" style="margin:0 0 10px;">Mapa de zonas seguras y rutas</h2>
+        <p id="preview-text" class="muted" style="line-height:1.6;margin:0 0 20px;"></p>
+        <button type="button" id="preview-cta" class="btn btn-primary">Comenzar mi preparación</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- HU-023: Modal Demostración interactiva de Micro-simulacro -->
+  <dialog id="demo-sim-dialog" class="demo-sim-dialog" aria-labelledby="demo-sim-title">
+    <button type="button" class="modal-close-x" id="demo-sim-close" aria-label="Cerrar demostración">✕</button>
+    <div class="demo-sim-head">
+      <span class="tag">DEMO · MICRO-SIMULACRO</span>
+      <span class="demo-sim-timer" id="demo-sim-timer" role="timer">⏱ 01:00</span>
+    </div>
+    <div class="demo-situation-box">
+      <span class="demo-situation-label">Situación</span>
+      <h3 id="demo-sim-title">La salida principal está bloqueada, ¿qué haces?</h3>
+    </div>
+    <div id="demo-sim-choices" class="choice-list"></div>
+    <div id="demo-sim-feedback" class="demo-feedback-box" hidden></div>
+    <div id="demo-sim-cta-wrap" hidden>
+      <button type="button" id="demo-sim-register" class="btn btn-primary btn-full">Crea tu cuenta para practicar más</button>
+    </div>
+  </dialog>
+
+  <!-- HU-030: Modal Descarga / QR -->
+  <dialog id="download-dialog" class="confirm-dialog" aria-labelledby="download-title">
+    <button type="button" class="modal-close-x" id="download-close" aria-label="Cerrar">✕</button>
+    <div class="download-qr-wrap">
+      <h2 id="download-title" style="padding-right:0;">Escanea para descargar</h2>
+      <p class="muted" style="margin:0;">Apunta la cámara de tu celular al código para abrir la demostración móvil de SismoListo.</p>
+      <div class="download-qr-frame">
+        <img src="assets/images/illustrations/qr-sismolisto-demo.png" width="170" height="170" alt="Código QR para abrir SismoListo en el celular">
+      </div>
+      <div class="store-badges" role="group" aria-label="Tiendas de aplicaciones (disponibilidad académica)">
+        <button type="button" class="store-badge-btn" data-demo-store="Google Play">
+          <span aria-hidden="true">📱</span>
+          <span><small>Disponible en</small><strong>Google Play</strong></span>
+        </button>
+        <button type="button" class="store-badge-btn" data-demo-store="App Store">
+          <span aria-hidden="true">📱</span>
+          <span><small>Descárgala en la</small><strong>App Store</strong></span>
+        </button>
+      </div>
+      <p id="download-feedback" role="status" aria-live="polite" class="small muted"></p>
+      <p class="small muted" style="margin:8px 0 0;">Nota académica: la aplicación nativa se encuentra en fase de prototipo; el QR abre esta versión web responsive.</p>
+    </div>
+  </dialog>
+
+  <!-- HU-005 & HU-006: Modal Crear cuenta / Iniciar sesión -->
+  <dialog id="account-dialog" class="account-dialog" aria-labelledby="account-title">
+    <button type="button" class="modal-close-x" id="account-close" aria-label="Cerrar">✕</button>
+    <h2 id="account-title">Crea tu cuenta</h2>
+    <p id="account-subtitle" class="muted" style="margin:0 0 18px;">Empieza tu preparación en menos de 2 minutos.</p>
+
+    <form id="register-form" class="stack" novalidate>
+      <div class="field-group">
+        <label for="register-name">Nombre completo</label>
+        <input id="register-name" class="field" name="name" required maxlength="80" placeholder="Ej. Gian Alminagorda" autocomplete="name">
+      </div>
+      <div class="field-group">
+        <label for="register-email">Correo</label>
+        <input id="register-email" class="field" type="email" name="email" required maxlength="120" placeholder="nombre@correo.edu.pe" autocomplete="email">
+      </div>
+      <div class="field-group">
+        <label for="register-password">Contraseña</label>
+        <input id="register-password" class="field" type="password" name="password" required minlength="8" placeholder="Mínimo 8 caracteres" autocomplete="new-password">
+      </div>
+      <div class="field-group">
+        <label>Tipo de usuario</label>
+        <input type="hidden" id="register-role" name="role" value="estudiante">
+        <div class="role-pill-group" role="group" aria-label="Tipo de usuario">
+          <button type="button" class="role-pill is-selected" data-register-role="estudiante">Estudiante</button>
+          <button type="button" class="role-pill" data-register-role="oficina">Trabajador de oficina</button>
+        </div>
+      </div>
+      <label class="checkbox-row">
+        <input type="checkbox" name="privacy" id="register-privacy-check" required>
+        <span>Acepto la <button type="button" id="register-policy" class="text-link" style="padding:0;font-size:inherit;">Política de privacidad</button></span>
+      </label>
+      <p id="register-feedback" role="alert" aria-live="assertive"></p>
+      <button class="btn btn-primary btn-full" type="submit">Crear cuenta</button>
+      <button type="button" id="switch-to-login" class="text-link account-switch-link">¿Ya tienes cuenta? Inicia sesión</button>
+    </form>
+
+    <form id="login-form" class="stack" novalidate hidden>
+      <div class="field-group">
+        <label for="login-email">Correo</label>
+        <input id="login-email" class="field" type="email" name="email" required placeholder="nombre@correo.edu.pe" autocomplete="email">
+      </div>
+      <div class="field-group">
+        <label for="login-password">Contraseña</label>
+        <input id="login-password" class="field" type="password" name="password" required placeholder="Tu contraseña" autocomplete="current-password">
+      </div>
+      <p id="login-feedback" role="alert" aria-live="assertive"></p>
+      <button id="forgot-demo" type="button" class="text-link">¿Olvidaste tu contraseña?</button>
+      <button class="btn btn-primary btn-full" type="submit">Iniciar sesión</button>
+      <button type="button" id="switch-to-register" class="text-link account-switch-link">¿No tienes cuenta? Crear cuenta</button>
+    </form>
+  </dialog>
+
+  <!-- HU-016: Modal Política de privacidad -->
+  <dialog id="privacy-dialog" class="privacy-dialog" aria-labelledby="privacy-title">
+    <button type="button" class="modal-close-x" id="privacy-close-x" aria-label="Cerrar">✕</button>
+    <h2 id="privacy-title">Política de privacidad</h2>
+    <h3>¿Qué datos recopilamos?</h3>
+    <p>Tu nombre, correo, tipo de usuario y tu espacio habitual (sede, pabellón y piso). También tus evaluaciones, reportes de riesgo y resultados de práctica.</p>
+    <h3>¿Para qué los usamos?</h3>
+    <p>Para personalizar tus escenarios, mostrar tu progreso y mejorar las rutas de evacuación de tu espacio.</p>
+    <h3>¿Cómo solicitar su eliminación?</h3>
+    <p>Escríbenos a privacidad@sismolisto.pe o elimina tu cuenta desde Ajustes. En esta demostración académica todos los datos se almacenan únicamente en tu navegador.</p>
+    <div class="form-actions">
+      <button class="btn btn-primary" id="privacy-close" type="button">Entendido</button>
+    </div>
+  </dialog>
+
+  <!-- HU-042: Guardar antes de salir -->
+  <dialog id="leave-eval-dialog" class="confirm-dialog" aria-labelledby="leave-eval-title">
+    <h2 id="leave-eval-title">¿Guardar antes de salir?</h2>
+    <p class="muted">Tienes cambios sin guardar en esta evaluación. Puedes guardar tu avance para retomarlo después.</p>
+    <div class="form-actions">
+      <button type="button" id="leave-eval-save" class="btn btn-primary">Guardar y salir</button>
+      <button type="button" id="leave-eval-cancel" class="btn btn-secondary">Seguir evaluando</button>
+      <button type="button" id="leave-eval-discard" class="btn btn-ghost">Salir sin guardar</button>
+    </div>
+  </dialog>
+
+  <!-- HU-045: Hoja de detalle del mapa -->
+  <dialog id="map-detail-dialog" class="detail-sheet" aria-labelledby="map-detail-title">
+    <button type="button" class="modal-close-x" id="map-detail-close-x" aria-label="Cerrar">✕</button>
+    <span id="map-detail-badge" class="tag danger" style="margin-bottom:8px;">Riesgo crítico</span>
+    <h2 id="map-detail-title" style="margin:0 0 6px;">Detalle del marcador</h2>
+    <p id="map-detail-meta" class="small muted" style="margin:0 0 12px;"></p>
+    <p id="map-detail-text" style="margin:0 0 18px;line-height:1.5;"></p>
+    <div class="form-actions">
+      <button type="button" id="map-detail-route" class="btn btn-outline">🚶 Ver ruta</button>
+      <button type="button" id="map-detail-close" class="btn btn-ghost">Cerrar</button>
+    </div>
+  </dialog>
+
+  <!-- HU-047 & HU-048: Confirmación de acciones sensibles -->
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-description">
+    <h2 id="confirm-title">¿Eliminar este riesgo?</h2>
+    <p id="confirm-description" class="muted"></p>
+    <div class="form-actions" style="justify-content:flex-end;">
+      <button type="button" id="confirm-cancel" class="btn btn-ghost">Cancelar</button>
+      <button type="button" id="confirm-execute" class="btn btn-danger">Eliminar</button>
+    </div>
+  </dialog>
+
+  <!-- HU-049: Pasos pendientes al finalizar -->
+  <dialog id="session-pending-dialog" class="confirm-dialog" aria-labelledby="session-pending-title">
+    <h2 id="session-pending-title">Aún quedan pasos pendientes</h2>
+    <p class="muted">Faltan estas actividades para completar tu sesión de preparación:</p>
+    <ul id="session-pending-list" style="margin:10px 0 16px;padding-left:20px;"></ul>
+    <div class="form-actions">
+      <button type="button" id="session-pending-continue" class="btn btn-primary">Completar pasos</button>
+      <button type="button" id="session-pending-finish" class="btn btn-secondary">Finalizar de todos modos</button>
+      <button type="button" id="session-pending-close" class="btn btn-ghost">Cancelar</button>
+    </div>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
   <script type="module" src="assets/scripts/main.js"></script>
 </body>
 </html>
